@@ -1,0 +1,2 @@
+# CSV data files keep LF line endings on every platform (see docs/prompts/00-conventions.md).
+*.csv text eol=lf

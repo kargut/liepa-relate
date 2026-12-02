@@ -1,0 +1,19 @@
+id,parent_id,name_lv,name_en
+C01,,Flīzes un flīzēšana,Tiles and tiling
+C02,C01,Flīzes,Tiles
+C03,C01,Flīzēšanas materiāli,Tiling materials
+C04,,Krāsas un krāsošana,Paints and painting
+C05,C04,Krāsas un grunti,Paints and primers
+C06,C04,Krāsošanas instrumenti,Painting tools
+C07,,Hermētiķi un būvķīmija,Sealants and building chemicals
+C08,C07,Hermētiķi un montāžas putas,Sealants and expanding foams
+C09,C07,Špakteles un hidroizolācija,Fillers and waterproofing
+C10,,Stiprinājumi un rokas instrumenti,Fasteners and hand tools
+C11,C10,Skrūves un naglas,Screws and nails
+C12,C10,Dībeļi,Wall plugs
+C13,C10,Flīzēšanas un apdares instrumenti,Tiling and finishing tools
+C14,C10,Vispārējie rokas instrumenti,General hand tools
+C15,,Plāksnes un grīdas segumi,Boards and flooring
+C16,C15,Ģipškartons un sausā būve,Plasterboard and drywall
+C17,C15,Koka plāksnes,Wood-based boards
+C18,C15,Grīdas segumi un grīdlīstes,Flooring and skirting boards

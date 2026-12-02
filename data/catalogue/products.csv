@@ -1,0 +1,65 @@
+id,category_id,name_lv,name_en,unit,pack_size,retail_price_eur,in_stock
+P001,C02,"Grīdas flīze, akmens masas, pelēka, 60x60 cm","Floor tile, porcelain, grey, 60x60 cm",m2,,18.90,true
+P002,C02,"Grīdas flīze, akmens masas, bēša, 60x60 cm","Floor tile, porcelain, beige, 60x60 cm",m2,,18.90,false
+P003,C02,"Grīdas flīze, akmens masas, pelēka, 30x30 cm","Floor tile, porcelain, grey, 30x30 cm",m2,,15.90,true
+P004,C02,"Sienas flīze, keramikas, balta, glancēta, 30x60 cm","Wall tile, ceramic, white, glossy, 30x60 cm",m2,,13.90,true
+P005,C03,"Flīžu līme, standarta, 25 kg","Tile adhesive, standard, 25 kg",gab,,7.90,false
+P006,C03,"Flīžu līme, elastīga, 25 kg","Tile adhesive, flexible, 25 kg",gab,,13.90,true
+P007,C03,"Flīžu šuvotājs, pelēks, 2 kg","Tile grout, grey, 2 kg",gab,,5.90,true
+P008,C03,"Flīžu šuvotājs, balts, 2 kg","Tile grout, white, 2 kg",gab,,5.90,true
+P009,C03,"Flīžu krustiņš, 2 mm","Tile spacer, 2 mm",iepak,200 gab,1.90,true
+P010,C03,"Flīžu krustiņš, 3 mm","Tile spacer, 3 mm",iepak,200 gab,1.90,true
+P011,C05,"Iekšdarbu krāsa, balta, matēta, 5 l","Interior wall paint, white, matt, 5 l",gab,,24.90,true
+P012,C05,"Iekšdarbu krāsa, balta, matēta, 10 l","Interior wall paint, white, matt, 10 l",gab,,42.90,false
+P013,C05,"Krāsa mitrām telpām, balta, pusmatēta, 5 l","Paint for damp rooms, white, semi-matt, 5 l",gab,,34.90,true
+P014,C05,"Dziļumgrunts, 5 l","Deep-penetrating primer, 5 l",gab,,9.90,true
+P015,C06,"Krāsošanas rullis ar rokturi, 18 cm","Paint roller with handle, 18 cm",gab,,4.90,true
+P016,C06,"Krāsošanas rullis ar rokturi, 25 cm","Paint roller with handle, 25 cm",gab,,5.90,true
+P017,C06,"Krāsas vanniņa, 32x35 cm","Paint tray, 32x35 cm",gab,,2.90,true
+P018,C06,"Krāsotāju lente, 30 mm x 50 m","Painter's tape, 30 mm x 50 m",gab,,2.90,false
+P019,C06,"Krāsotāju lente, 50 mm x 50 m","Painter's tape, 50 mm x 50 m",gab,,4.50,true
+P020,C06,"Ota, plakana, 50 mm","Paint brush, flat, 50 mm",gab,,2.50,true
+P021,C08,"Sanitārais silikons, balts, 280 ml","Sanitary silicone, white, 280 ml",gab,,5.90,true
+P022,C08,"Sanitārais silikons, caurspīdīgs, 280 ml","Sanitary silicone, clear, 280 ml",gab,,5.90,false
+P023,C08,"Akrila hermētiķis, balts, 300 ml","Acrylic sealant, white, 300 ml",gab,,2.90,true
+P024,C08,"Montāžas putas, 750 ml","Expanding foam, 750 ml",gab,,6.90,true
+P025,C08,"Montāžas līme, balta, 290 ml","Grab adhesive, white, 290 ml",gab,,4.90,true
+P026,C09,"Šuvju špaktele ģipškartonam, 5 kg","Plasterboard joint filler, 5 kg",gab,,5.90,true
+P027,C09,"Šuvju špaktele ģipškartonam, 25 kg","Plasterboard joint filler, 25 kg",gab,,16.90,true
+P028,C09,"Nobeiguma špaktele, gatava, 5 kg","Finishing filler, ready-mixed, 5 kg",gab,,7.90,true
+P029,C09,"Hidroizolācijas mastika, 5 kg","Liquid waterproofing membrane, 5 kg",gab,,24.90,true
+P030,C11,"Ģipškartona skrūve, 3,5x25 mm","Drywall screw, 3.5x25 mm",iepak,200 gab,2.90,false
+P031,C11,"Ģipškartona skrūve, 3,5x35 mm","Drywall screw, 3.5x35 mm",iepak,200 gab,3.50,true
+P032,C11,"Kokskrūve, 4,5x40 mm","Wood screw, 4.5x40 mm",iepak,100 gab,3.90,true
+P033,C11,"Kokskrūve, 4,5x60 mm","Wood screw, 4.5x60 mm",iepak,100 gab,5.50,true
+P034,C11,"Būvnagla, 3x70 mm","Wire nail, 3x70 mm",kg,,3.90,true
+P035,C12,"Neilona dībelis, 6x30 mm","Nylon wall plug, 6x30 mm",iepak,100 gab,2.50,true
+P036,C12,"Neilona dībelis, 8x40 mm","Nylon wall plug, 8x40 mm",iepak,100 gab,3.90,true
+P037,C12,"Dībelis ar skrūvi, 8x60 mm","Wall plug with screw, 8x60 mm",iepak,10 gab,2.20,true
+P038,C13,"Zobotā ķelle, zobs 8 mm","Notched trowel, 8 mm notch",gab,,6.90,true
+P039,C13,"Zobotā ķelle, zobs 10 mm","Notched trowel, 10 mm notch",gab,,6.90,true
+P040,C13,"Gumijas rīvdēlis šuvošanai, 240x100 mm","Rubber grout float, 240x100 mm",gab,,4.90,true
+P041,C13,"Špakteļlāpstiņa, nerūsējošā tērauda, 100 mm","Filling knife, stainless steel, 100 mm",gab,,3.90,true
+P042,C13,"Hermētiķa pistole, skeleta tipa","Caulking gun, skeleton type",gab,,4.90,true
+P043,C14,"Līmeņrādis, 60 cm","Spirit level, 60 cm",gab,,9.90,true
+P044,C14,"Mērlente, 5 m","Tape measure, 5 m",gab,,4.90,true
+P045,C14,"Nazis ar nolaužamu asmeni, 18 mm","Snap-off utility knife, 18 mm",gab,,3.50,true
+P046,C14,"Skrūvgriezis, krustveida PH2, 100 mm","Screwdriver, cross-head PH2, 100 mm",gab,,3.90,true
+P047,C14,"Galdnieka āmurs, 500 g","Carpenter's hammer, 500 g",gab,,8.90,true
+P048,C14,"Rokas zāģis, 450 mm","Hand saw, 450 mm",gab,,9.90,true
+P049,C16,"Ģipškartona plāksne, standarta, 12,5x1200x2600 mm","Plasterboard, standard, 12.5x1200x2600 mm",gab,,8.90,true
+P050,C16,"Ģipškartona plāksne, mitrumizturīga, 12,5x1200x2600 mm","Plasterboard, moisture-resistant, 12.5x1200x2600 mm",gab,,12.90,true
+P051,C16,"Statņu profils CW 75, 3 m","Stud profile CW 75, 3 m",gab,,5.90,true
+P052,C16,"Vadotņu profils UW 75, 3 m","Track profile UW 75, 3 m",gab,,4.90,true
+P053,C16,"Šuvju lente, stiklšķiedras, 48 mm x 20 m","Joint tape, fibreglass mesh, 48 mm x 20 m",gab,,2.50,true
+P054,C16,"Minerālvates plāksne, 50x600x1200 mm","Mineral wool slab, 50x600x1200 mm",iepak,10 gab,23.90,true
+P055,C17,"OSB plāksne, 12x1250x2500 mm","OSB board, 12x1250x2500 mm",gab,,16.90,true
+P056,C17,"OSB plāksne, 18x1250x2500 mm","OSB board, 18x1250x2500 mm",gab,,24.90,true
+P057,C17,"Bērza saplāksnis, 12x1250x2500 mm","Birch plywood, 12x1250x2500 mm",gab,,44.90,true
+P058,C18,"Lamināts, ozola dekors, 8 mm, 32. klase","Laminate flooring, oak decor, 8 mm, class 32",m2,,9.90,true
+P059,C18,"Lamināts, ozola dekors, 10 mm, 32. klase","Laminate flooring, oak decor, 10 mm, class 32",m2,,12.90,false
+P060,C18,"Lamināta apakšklājs, putu polietilēna, 2 mm","Laminate underlay, PE foam, 2 mm",m2,,0.90,true
+P061,C18,"Lamināta apakšklājs, XPS, 5 mm","Laminate underlay, XPS, 5 mm",iepak,5 m2,9.90,true
+P062,C18,"Grīdlīste, MDF, balta, 60 mm, 2,4 m","Skirting board, MDF, white, 60 mm, 2.4 m",gab,,5.90,true
+P063,C18,"Grīdlīste, PVC, ozola dekors, 55 mm, 2,5 m","Skirting board, PVC, oak decor, 55 mm, 2.5 m",gab,,3.90,true
+P064,C18,"Lamināta ieklāšanas komplekts, 22 daļas","Laminate installation kit, 22 pieces",gab,,6.90,true
