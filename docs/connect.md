@@ -21,9 +21,9 @@ pip install -r requirements.txt
 python scripts/check_all.py
 ```
 
-The second command prints one line for each of its four stages, and every
+The second command prints one line for each of its five stages, and every
 line must begin with `PASS`. The [README](../README.md#verify) shows the
-output. The last stage, the unit tests, starts the server over stdio the way
+output. The fourth stage, the unit tests, starts the server over stdio the way
 a client does: from another folder, with the configuration of this page. When
 it passes, the server works on this machine, and what is left is the
 configuration of your client.
@@ -117,6 +117,13 @@ example above:
   enough. Give a customer-facing assistant the public entry only.
 - To serve another store file, add `"--store"` and its absolute path to
   `args`.
+- To record which tools the assistant calls, add `"--call-log"` and the
+  absolute path of a file to `args`. The server appends one JSON line to
+  that file for every tool call: the time, the role, the tool, the
+  arguments, whether the call succeeded, the number of items returned and
+  the duration in milliseconds. It never writes a result there. The folder
+  must exist: a log that cannot be written stops the server at start.
+  Without the option nothing is logged.
 
 The server speaks revision `2026-07-28` of the protocol. It also answers a
 client of an older revision, one that opens with the `initialize` handshake.

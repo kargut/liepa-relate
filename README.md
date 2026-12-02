@@ -14,8 +14,10 @@ The project is an entry for the Relate by Neo4j Hackathon.
 
 The sample data, the Relate store, the queries and the MCP server are built
 and tested. The server has nine tools in two roles: six for an assistant that
-talks to customers, and three more for the shop owner. The next steps are a
-fixed list of test questions and a demo recording.
+talks to customers, and three more for the shop owner. A fixed list of 30
+test questions with their known answers is in `eval/`. The next steps are to
+put those questions to an assistant and score what it says, and a demo
+recording.
 
 ## Try it
 
@@ -183,12 +185,13 @@ python scripts/check_all.py
 PASS  Data validation: all 30 checks passed
 PASS  Store verification: all 59 checks passed
 PASS  Boundary check: all 10 checks passed
-PASS  Unit tests: all 71 tests passed
+PASS  Unit tests: all 81 tests passed
+PASS  Question set: all 10 checks passed
 
-Result: all 4 stages passed
+Result: all 5 stages passed
 ```
 
-It runs four stages in order and exits with status 1 if any of them failed.
+It runs five stages in order and exits with status 1 if any of them failed.
 Each stage can also be run on its own, and then prints one line per check.
 
 ```
@@ -228,6 +231,17 @@ in memory and compare the results with values calculated from the CSV files.
 They also start the server over stdio as a client does, and check that
 `docs/tools.md` is up to date. The tests use `unittest` from the standard
 library.
+
+```
+python scripts/check_eval_set.py
+```
+
+checks the question set in `eval/questions.json`: 30 questions as a customer
+or the shop owner would ask them, each with the tool calls that answer it. It
+replays those calls on the store and writes two files from the results.
+`eval/expected.json` holds the values a correct answer must contain, and
+`eval/questions.md` holds the questions alone, for an assistant under test to
+read. Both files are generated: do not edit them by hand.
 
 ## Run a query
 

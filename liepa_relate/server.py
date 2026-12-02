@@ -9,8 +9,10 @@ It serves over stdio and does not return: it waits for an MCP client on
 stdin. Stdout carries protocol messages only, and everything else goes to
 stderr.
 
-    --store PATH   the store file, default store/liepa-relate.rl
-    --role ROLE    public or owner, default public
+    --store PATH      the store file, default store/liepa-relate.rl
+    --role ROLE       public or owner, default public
+    --call-log PATH   a file that gets one JSON line for every tool call.
+                      Without the option nothing is logged
 
 The public role has the six customer tools. The owner role has the same six,
 and after them the three tools that read purchase data. The role is chosen
@@ -40,21 +42,32 @@ How the server is built, following docs/mcp-notes.md:
   writes. Such a sentence holds only numbers and ids that were checked
   against their pattern.
 
+The call log of --call-log is for the test of Step 4: it records which tools
+an assistant really called, from the server's side. A line holds the time,
+the role, the tool, the arguments, whether the call succeeded, how many items
+it returned and how long it took. It never holds a result, because what the
+owner tools return is confidential. The arguments are stored as they were
+sent, so in the owner role the log does say which product and quantity were
+asked about.
+
 Needs the mcp and relate-db packages pinned in requirements.txt.
 """
 
 from __future__ import annotations
 
 import argparse
+import json
 import logging
 import math
 import re
 import sys
+import time
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager
+from datetime import datetime, timezone
 from functools import partial
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Any
 
 import relate
 from mcp.server import MCPServer
@@ -485,6 +498,95 @@ class Store:
         except Exception:
             log.exception("A tool call failed inside the server")
             raise ToolError(failure) from None
+
+
+# --------------------------------------------------------------------------
+# The call log
+# --------------------------------------------------------------------------
+
+class CallLogProblem(Exception):
+    """The call log cannot be written. The message says why and what to do."""
+
+
+class CallLog:
+    """The file of --call-log: one JSON line for every tool call.
+
+    A line says what was asked and how it went, and never what was returned.
+    The file is opened for each line and closed again, so a line is on disk
+    when its call has been answered, and two servers can write one file.
+    """
+
+    def __init__(self, path: Path, role: str) -> None:
+        self.path = Path(path)
+        self.role = role
+
+    def check(self) -> None:
+        """Open the file for appending once, which creates it when it is not
+        there, and close it again. Raises CallLogProblem when that fails."""
+        try:
+            with self.path.open("a", encoding="utf-8"):
+                pass
+        except OSError as error:
+            raise CallLogProblem(
+                f"the call log {self.path} cannot be written ({error}). Give --call-log "
+                "the path of a file in a folder that exists, or leave the option "
+                "out.") from error
+
+    def write(self, started: datetime, tool: str, arguments: dict[str, Any], ok: bool,
+              items: int, duration_ms: float) -> None:
+        """Append the line of one call. A line that cannot be written is
+        reported on stderr, and the call is answered all the same."""
+        line = json.dumps({
+            "time": started.isoformat(timespec="milliseconds"),
+            "role": self.role,
+            "tool": tool,
+            "arguments": arguments,
+            "ok": ok,
+            "items": items,
+            "duration_ms": round(duration_ms, 1),
+        }, ensure_ascii=False, default=str)
+        try:
+            with self.path.open("a", encoding="utf-8", newline="\n") as file:
+                file.write(line + "\n")
+        except OSError:
+            log.exception("A tool call could not be written to the call log")
+
+
+def items_returned(result) -> int:
+    """How many items a call that succeeded returned: the count of the list
+    in its result, and 1 for a tool that returns one thing, as get_product
+    does."""
+    structured = getattr(result, "structured_content", None)
+    if not isinstance(structured, dict):
+        return 0
+    count = structured.get("count")
+    return count if type(count) is int else 1
+
+
+class LoggingServer(MCPServer):
+    """An MCPServer that writes every tool call to a call log.
+
+    The SDK passes every tools/call request through call_tool: also one for
+    a tool that does not exist, and one whose arguments are refused before
+    the tool runs. Those calls are logged too, as calls that failed.
+    """
+
+    def __init__(self, *args, call_log: CallLog, **kwargs) -> None:
+        super().__init__(*args, **kwargs)
+        self.call_log = call_log
+
+    async def call_tool(self, name: str, arguments: dict[str, Any], context=None):
+        started = datetime.now(timezone.utc)
+        clock = time.perf_counter()
+        ok, items = False, 0
+        try:
+            result = await super().call_tool(name, arguments, context)
+            ok = not getattr(result, "is_error", False)
+            items = items_returned(result) if ok else 0
+            return result
+        finally:
+            self.call_log.write(started, name, arguments, ok, items,
+                                (time.perf_counter() - clock) * 1000)
 
 
 # --------------------------------------------------------------------------
@@ -968,17 +1070,25 @@ ROLE_INSTRUCTIONS = {
 }
 
 
-def build_server(store_path: Path = DEFAULT_STORE, role: str = PUBLIC) -> MCPServer:
+def build_server(store_path: Path = DEFAULT_STORE, role: str = PUBLIC,
+                 call_log: Path | None = None) -> MCPServer:
     """The server for one store and one role. Building it opens nothing.
 
     The role decides here, once, which tools are registered and which
     queries they may run. No tool takes a role, and nothing changes the role
     of a server that was built.
+
+    With `call_log`, the server appends a line to that file for every tool
+    call. Without it nothing is logged.
     """
     if role not in ROLES:
         raise ValueError(f"{role!r} is not a role: it is {' or '.join(ROLES)}")
     store = Store(Path(store_path), role)
-    server = MCPServer("liepa-relate", instructions=ROLE_INSTRUCTIONS[role])
+    if call_log is None:
+        server = MCPServer("liepa-relate", instructions=ROLE_INSTRUCTIONS[role])
+    else:
+        server = LoggingServer("liepa-relate", instructions=ROLE_INSTRUCTIONS[role],
+                               call_log=CallLog(call_log, role))
     for register in ROLE_TOOLS[role]:
         register(server, store)
     return server
@@ -1000,6 +1110,11 @@ def main(argv: list[str] | None = None) -> int:
                         help="public serves the six customer tools; owner serves them "
                              "and the three tools that read confidential purchase data "
                              "(default: public)")
+    parser.add_argument("--call-log", type=Path, default=None, metavar="PATH",
+                        help="append one JSON line for every tool call to this file: "
+                             "the time, the role, the tool, the arguments, whether the "
+                             "call succeeded, the number of items returned and the "
+                             "duration, and never a result (default: nothing is logged)")
     args = parser.parse_args(argv)
 
     # Stdout belongs to the protocol. The log goes to stderr, and a letter the
@@ -1010,11 +1125,16 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         check_store(args.store)
-    except StoreProblem as problem:
+        if args.call_log is not None:
+            # A client starts the server in a folder of its own, so the path
+            # is made absolute here, once.
+            args.call_log = args.call_log.resolve()
+            CallLog(args.call_log, args.role).check()
+    except (StoreProblem, CallLogProblem) as problem:
         print(f"liepa-relate: {problem}", file=sys.stderr)
         return 1
 
-    build_server(args.store, args.role).run()      # stdio
+    build_server(args.store, args.role, args.call_log).run()      # stdio
     return 0
 
 

@@ -10,14 +10,17 @@ The stages, in order:
 2. Store verification  python scripts/verify_store.py
 3. Boundary check      python scripts/verify_boundary.py
 4. Unit tests          python -m unittest discover tests
+5. Question set        python scripts/check_eval_set.py
 
 Prints one line per stage with PASS or FAIL, and what the stage itself
 reported. A failed stage does not stop the later ones. The line of a failed
 stage gives the command that shows the detail. The exit status is 1 if any
 stage failed.
 
-Every stage runs with the Python that runs this script. Nothing is written
-into the repository.
+Every stage runs with the Python that runs this script. One stage writes into
+the repository: the question set stage writes eval/expected.json and
+eval/questions.md when all its checks passed. They get the same bytes on
+every run, so a run on an unchanged repository changes nothing.
 
 Standard library only.
 """
@@ -39,9 +42,10 @@ STAGES = (
     ("Store verification", ("scripts/verify_store.py",)),
     ("Boundary check", ("scripts/verify_boundary.py",)),
     ("Unit tests", ("-m", "unittest", "discover", "tests")),
+    ("Question set", ("scripts/check_eval_set.py",)),
 )
 
-# What a stage says at its end. The three scripts print "Result: ...", and
+# What a stage says at its end. The scripts print "Result: ...", and
 # unittest prints "Ran 12 tests in 3.4s" and then "OK" or "FAILED (...)".
 SCRIPT_RESULT = re.compile(r"^Result: (.+)$", re.MULTILINE)
 TESTS_RAN = re.compile(r"^Ran (\d+) tests? in ", re.MULTILINE)

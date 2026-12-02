@@ -1,6 +1,6 @@
 """The server as a whole (Step 3.4): its tool list, the texts a model reads,
 how it starts over stdio, the configuration in docs/connect.md and the
-generated tool reference.
+generated tool reference. And the call log of --call-log (Step 4.1).
 
 Run from the repository root:
 
@@ -23,11 +23,12 @@ import tempfile
 import threading
 import unittest
 from dataclasses import dataclass
-from pathlib import PureWindowsPath
+from datetime import datetime, timedelta
+from pathlib import Path, PureWindowsPath
 
 from support import (
-    CUSTOMER_TOOLS, ERROR_CASES, NO_PRODUCT, NO_STORE, OWNER_TOOLS, ROLE_TOOLS, ROOT, STORE,
-    VALID_CALLS, ToolCase, call, connected, listing, text_of)
+    ANY_PRODUCT, CUSTOMER_TOOLS, ERROR_CASES, NO_PRODUCT, NO_STORE, OWNER_TOOLS, ROLE_TOOLS,
+    ROOT, SIZED_JOB, STORE, VALID_CALLS, ToolCase, call, connected, listing, text_of)
 
 import anyio
 from mcp import Client, StdioServerParameters
@@ -243,7 +244,8 @@ class Run:
         return [tool["name"] for tool in self.answers[number]["result"]["tools"]]
 
 
-def run_server(arguments: list[str], requests: list[dict], hash_seed: str = "0") -> Run:
+def run_server(arguments: list[str], requests: list[dict], hash_seed: str = "0",
+               cwd: str = ELSEWHERE) -> Run:
     """Start `python -m liepa_relate.server` from another folder, send it the
     requests one at a time, close its stdin and wait for it to end."""
     environment = {**os.environ, "PYTHONPATH": str(ROOT), "PYTHONHASHSEED": hash_seed}
@@ -251,7 +253,7 @@ def run_server(arguments: list[str], requests: list[dict], hash_seed: str = "0")
         process = subprocess.Popen(
             [sys.executable, "-m", "liepa_relate.server", *arguments],
             stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=log,
-            cwd=ELSEWHERE, env=environment)
+            cwd=cwd, env=environment)
         watchdog = threading.Timer(SECONDS_TO_ANSWER, process.kill)
         watchdog.start()
         try:
@@ -352,6 +354,206 @@ class OverStdio(unittest.TestCase):
         self.assertIn("python -m liepa_relate.loader", run.stderr)
         self.assertNotIn("Traceback", run.stderr)
         self.assertFalse(NO_STORE.exists())
+
+
+# --------------------------------------------------------------------------
+# The call log
+# --------------------------------------------------------------------------
+
+LOG_FIELDS = ["time", "role", "tool", "arguments", "ok", "items", "duration_ms"]
+
+
+def lines_of(text: str) -> list[dict]:
+    """The lines of a call log, each decoded."""
+    return [json.loads(line) for line in text.splitlines()]
+
+
+def logged(role: str, planned: list[tuple[str, dict]]) -> tuple[list, list[dict], str]:
+    """Make the planned calls, in memory, on a server that keeps a call log.
+    Returns the results, the lines of the log and the log as it is written."""
+    with tempfile.TemporaryDirectory() as folder:
+        path = Path(folder) / "calls.jsonl"
+
+        async def main():
+            async with Client(server.build_server(STORE, role, call_log=path)) as client:
+                return [await client.call_tool(tool, arguments) for tool, arguments in planned]
+        results = anyio.run(main)
+        text = path.read_bytes().decode("utf-8") if path.exists() else ""
+    return results, lines_of(text), text
+
+
+def values_of(node):
+    """Every text value in a decoded result. Field names are left out."""
+    if isinstance(node, dict):
+        for inner in node.values():
+            yield from values_of(inner)
+    elif isinstance(node, list):
+        for inner in node:
+            yield from values_of(inner)
+    elif isinstance(node, str):
+        yield node
+
+
+class CallLogInMemory(ToolCase):
+
+    def test_every_call_that_succeeds_gets_one_line_with_the_seven_fields(self):
+        planned = list(VALID_CALLS.items())
+        before = datetime.now().astimezone()
+        results, lines, _ = logged(server.OWNER, planned)
+        after = datetime.now().astimezone()
+        self.assertEqual(len(lines), len(planned))
+        for (tool, arguments), result, line in zip(planned, results, lines):
+            with self.subTest(tool=tool):
+                self.assertFalse(result.is_error, text_of(result))
+                self.assertEqual(list(line), LOG_FIELDS)
+                self.assertEqual((line["role"], line["tool"], line["arguments"], line["ok"]),
+                                 (server.OWNER, tool, arguments, True))
+                # The count of the list in the result. get_product returns
+                # one product and no list.
+                self.assertEqual(line["items"], result.structured_content.get("count", 1))
+                self.assertIsInstance(line["duration_ms"], float)
+                self.assertGreaterEqual(line["duration_ms"], 0)
+                time = datetime.fromisoformat(line["time"])
+                self.assertIsNotNone(time.tzinfo)
+                moment = timedelta(seconds=1)       # the log keeps milliseconds
+                self.assertTrue(before - moment <= time <= after + moment, line["time"])
+        items = {line["tool"]: line["items"] for line in lines}
+        self.assertEqual(items["get_product"], 1)
+        self.assertGreater(items["search_products"], 1)
+
+    def test_the_role_in_a_line_is_the_role_of_the_server(self):
+        for role in ROLE_TOOLS:
+            _, lines, _ = logged(role, [("list_jobs", {})])
+            self.assertEqual([line["role"] for line in lines], [role])
+
+    def test_a_call_that_fails_is_logged_as_failed(self):
+        # Arguments the tool refuses, arguments the schema refuses before
+        # the tool runs, an owner tool in the public role and a name that
+        # was never a tool.
+        planned = [(tool, arguments) for tool, arguments, _ in ERROR_CASES
+                   if tool in CUSTOMER_TOOLS]
+        planned += [(tool, VALID_CALLS[tool]) for tool in OWNER_TOOLS]
+        planned.append(("no_such_tool", {"anything": 1}))
+        results, lines, _ = logged(server.PUBLIC, planned)
+        self.assertEqual(len(lines), len(planned))
+        for (tool, arguments), result, line in zip(planned, results, lines):
+            with self.subTest(tool=tool, **arguments):
+                self.assertTrue(result.is_error)
+                self.assertEqual(list(line), LOG_FIELDS)
+                self.assertEqual(
+                    (line["role"], line["tool"], line["arguments"], line["ok"], line["items"]),
+                    (server.PUBLIC, tool, arguments, False, 0))
+
+    def test_a_store_that_cannot_be_opened_is_logged_as_a_failed_call(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "calls.jsonl"
+
+            async def main():
+                built = server.build_server(NO_STORE, server.PUBLIC, call_log=path)
+                async with Client(built) as client:
+                    return await client.call_tool("list_jobs", {})
+            result = anyio.run(main)
+            lines = lines_of(path.read_text(encoding="utf-8"))
+        self.assertTrue(result.is_error)
+        self.assertEqual([(line["tool"], line["ok"], line["items"]) for line in lines],
+                         [("list_jobs", False, 0)])
+
+    def test_the_log_holds_no_result(self):
+        planned = [("search_products", {"text": "fliz", "limit": 25}),
+                   ("get_product", {"product_id": ANY_PRODUCT}),
+                   ("compare_offers", {"product_id": ANY_PRODUCT, "quantity": 500}),
+                   ("single_source_products", {}), ("price_changes", {})]
+        results, lines, text = logged(server.OWNER, planned)
+        self.assertEqual(len(lines), len(planned))
+        sent = json.dumps([arguments for _, arguments in planned])
+        returned = {value for result in results for value in values_of(result.structured_content)
+                    if len(value) >= 4 and value not in sent}
+        # Product names, supplier names, item codes, the summary of
+        # compare_offers and the statement of its assumptions.
+        self.assertGreater(len(returned), 100)
+        self.assertTrue(any(value.startswith("Demo Factory ") for value in returned))
+        self.assertEqual(sorted(value for value in returned if value in text), [])
+        self.assertNotIn("Demo Factory", text)
+
+    def test_arguments_are_written_as_they_were_sent_and_in_utf8(self):
+        planned = [("search_products", {"text": "flīžu līme"}),
+                   ("materials_for_job", {"job_id": SIZED_JOB, "size": 7.5})]
+        _, lines, text = logged(server.PUBLIC, planned)
+        self.assertEqual([line["arguments"] for line in lines],
+                         [arguments for _, arguments in planned])
+        self.assertIn('"flīžu līme"', text)
+        # One line for each call, each ended by a line feed alone.
+        self.assertEqual(text.count("\n"), len(planned))
+        self.assertTrue(text.endswith("\n"))
+        self.assertNotIn("\r", text)
+
+    def test_a_server_built_without_a_call_log_is_not_a_logging_server(self):
+        for role in ROLE_TOOLS:
+            self.assertNotIsInstance(server.build_server(STORE, role), server.LoggingServer)
+
+
+class CallLogOverStdio(unittest.TestCase):
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.requests = [
+            request(1, "tools/list"),
+            request(2, "tools/call", name="get_product",
+                    arguments={"product_id": NO_PRODUCT}),
+            request(3, "tools/call", name="search_products", arguments={"text": "flīz"}),
+        ]
+
+    def test_two_starts_append_to_one_file_and_stdout_keeps_to_the_protocol(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "calls.jsonl"
+            # The first start names the file relative to the folder the
+            # server is started in, the second by its full path.
+            runs = [run_server(["--call-log", path.name], self.requests, cwd=folder),
+                    run_server(["--role", server.OWNER, "--call-log", str(path)],
+                               self.requests)]
+            lines = lines_of(path.read_text(encoding="utf-8"))
+            self.assertEqual(os.listdir(folder), [path.name])
+        for run in runs:
+            self.assertEqual(run.status, 0, run.stderr)
+            messages = [json.loads(line) for line in run.stdout.decode("utf-8").splitlines()]
+            self.assertEqual([message.get("id") for message in messages],
+                             [sent["id"] for sent in self.requests])
+            for message in messages:
+                self.assertEqual(message.get("jsonrpc"), "2.0")
+                self.assertIn("result", message)
+        # A line for each tool call and none for the tool list.
+        self.assertEqual(
+            [(line["role"], line["tool"], line["arguments"], line["ok"]) for line in lines],
+            [(role, sent["params"]["name"], sent["params"]["arguments"], ok)
+             for role in (server.PUBLIC, server.OWNER)
+             for sent, ok in zip(self.requests[1:], (False, True))])
+        found = runs[0].answers[3]["result"]["structuredContent"]["count"]
+        self.assertGreater(found, 0)
+        self.assertEqual([line["items"] for line in lines], [0, found] * 2)
+
+    def test_without_the_option_nothing_is_written(self):
+        with tempfile.TemporaryDirectory() as folder:
+            run = run_server([], self.requests, cwd=folder)
+            self.assertEqual(os.listdir(folder), [])
+        self.assertEqual(run.status, 0, run.stderr)
+        self.assertEqual(sorted(run.answers), [1, 2, 3])
+
+    def test_a_log_that_cannot_be_written_stops_the_server_at_start(self):
+        with tempfile.TemporaryDirectory() as folder:
+            # A file in a folder that does not exist, and a path that is a
+            # folder.
+            for path in (Path(folder) / "no-such-folder" / "calls.jsonl", Path(folder)):
+                with self.subTest(path=path.name):
+                    run = run_server(["--call-log", str(path)], [request(1, "tools/list")])
+                    self.assertEqual(run.status, 1)
+                    self.assertEqual(run.stdout, b"")
+                    self.assertEqual(run.answers, {})
+                    self.assertIn("liepa-relate: the call log", run.stderr)
+                    self.assertIn(str(path), run.stderr)
+                    self.assertIn("cannot be written", run.stderr)
+                    self.assertIn("--call-log", run.stderr)
+                    self.assertNotIn("Traceback", run.stderr)
+            self.assertEqual(os.listdir(folder), [])
 
 
 # --------------------------------------------------------------------------
