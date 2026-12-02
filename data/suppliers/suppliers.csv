@@ -1,0 +1,5 @@
+id,name,city,country,currency,incoterm,freight_pct,default_lead_time_days
+S1,Demo Factory Foshan Tile & Stone,Foshan,China,USD,FOB,15,30
+S2,Demo Factory Yiwu General Hardware,Yiwu,China,CNY,EXW,20,45
+S3,Demo Factory Ningbo Paint & Sealants,Ningbo,China,USD,FOB,15,25
+S4,Demo Factory Linyi Boards & Flooring,Linyi,China,USD,CIF,0,35

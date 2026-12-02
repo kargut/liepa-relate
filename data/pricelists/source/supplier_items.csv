@@ -1,0 +1,141 @@
+supplier_id,item_code,product_id,description,supplier_unit,product_units_per_supplier_unit,base_price,moq,lead_time_days,on_previous,on_current
+S1,FT-6060-GR,P001,Porcelain Floor Tile 600x600mm Grey Matt R10 Rect.,m2,1,6.00,500,30,true,true
+S1,FT-6060-BG,P002,Porcelain Floor Tile 600x600mm Beige Matt R10 Rect.,m2,1,6.10,500,30,true,true
+S1,FT-3030-GR,P003,Porcelain Floor Tile 300x300mm Grey Matt R10,m2,1,5.00,300,30,true,true
+S1,WT-3060-WH,P004,Ceramic Wall Tile 300x600mm White Glossy,m2,1,4.20,500,30,true,true
+S1,TA-C1T-25,P005,Tile Adh. C1T Grey 25KG/BAG,bag,1,2.20,1000,30,true,true
+S1,TA-C2TE-25,P006,Tile Adh. C2TE Flex 25KG/BAG 48BAGS/PLT,pallet,48,216.00,2,30,true,true
+S1,TG-2KG-GR,P007,Tile Grout CG2 Grey 2KG/BAG 10BAGS/CTN,carton,10,18.00,30,35,true,true
+S1,TG-2KG-WH,P008,Tile Grout CG2 White 2KG/BAG 10BAGS/CTN,carton,10,18.50,30,35,true,true
+S1,TS-2MM-1K,P009,Tile Spacer Cross 2mm PE 1000PCS/BAG,bag,5,2.90,200,35,true,true
+S1,TS-3MM-1K,P010,Tile Spacer Cross 3mm PE 1000PCS/BAG,bag,5,3.10,200,35,true,true
+S1,PR-5L-DP,P014,Deep Penetr. Primer f/ Tiling 5L/CAN,can,1,3.60,200,35,true,true
+S1,SS-280-WH,P021,Sanitary Silicone 280ML White 24PCS/CTN,carton,24,46.80,20,35,true,true
+S1,SS-280-CL,P022,Sanitary Silicone 280ML Clear 24PCS/CTN,carton,24,47.50,20,35,true,true
+S1,PU-750-ST,P024,PU Foam 750ML Straw Type 12PCS/CTN,carton,12,28.80,50,35,true,true
+S1,WP-5KG-GY,P029,Waterproof Coating 1K Liquid Membrane 5KG/PAIL,pail,1,8.20,120,30,true,true
+S1,NT-8MM-SS,P038,Notched Trowel 280x130mm Sq. Notch 8x8mm,pc,1,2.30,200,35,true,true
+S1,NT-10MM-SS,P039,Notched Trowel 280x130mm Sq. Notch 10x10mm,pc,1,2.35,200,35,false,true
+S1,GF-240-RB,P040,Grout Float Rubber Pad 240x100mm,pc,1,1.55,200,35,true,true
+S1,FK-100-SS,P041,Putty Knife S/S 100mm,pc,1,1.30,300,35,true,true
+S1,CG-9IN-SK,P042,Caulking Gun 9in Skeleton,pc,1,1.60,240,35,true,true
+S1,SL-600-AL,P043,Spirit Level Alu. 600mm 2 Vials,pc,1,3.60,100,40,true,false
+S1,MT-5M-19,P044,Measuring Tape 5Mx19mm,pc,1,1.70,240,35,true,true
+S1,UK-18MM-SN,P045,Cutter Knife 18mm Snap-Off Blade,pc,1,1.15,300,35,true,true
+S1,UL-2MM-PE,P060,PE Foam Underlay 2mm 1x25M/ROLL,roll,25,7.80,100,30,true,true
+S1,UL-5MM-XPS,P061,XPS Underlay 5mm 5M2/PACK 10PACKS/CTN,carton,10,34.00,30,30,true,true
+S1,LK-22PC-ST,P064,Flooring Install. Kit 22PCS/SET,pc,1,2.20,200,40,true,true
+S2,YW10311,P009,Tile cross spacer 2mm 200pcs/bag,carton,100,280.00,20,45,true,true
+S2,YW10312,P010,Tile cross spacer 3mm 200pcs/bag,carton,100,295.00,20,45,true,true
+S2,YW10470,P034,Common wire nail 3.0x70 bright loose,carton,25,140.00,40,50,true,true
+S2,YW10481,P030,Drywall screw 3.5x25 black phos. 200pcs/box,carton,20,80.00,50,45,true,true
+S2,YW10482,P031,Drywall screw 3.5x35 black phos. 200pcs/box,carton,20,98.00,50,45,true,false
+S2,YW10495,P031,Drywall screw 3.5x35 black phos. 200pcs/box new ctn,carton,25,120.00,40,45,false,true
+S2,YW10510,P032,Chipboard screw 4.5x40 yellow zinc PZ2 100pcs/box,carton,20,108.00,50,45,true,true
+S2,YW10512,P033,Chipboard screw 4.5x60 yellow zinc PZ2 100pcs/box,carton,10,78.00,60,45,true,true
+S2,YW10540,P015,Paint roller w/ handle 18cm polyester,carton,60,480.00,5,45,true,true
+S2,YW10541,P016,Paint roller w/ handle 25cm polyester,carton,48,456.00,10,45,true,true
+S2,YW10548,P017,Plastic paint tray 32x35cm black,carton,50,230.00,10,45,true,true
+S2,YW10555,P020,Flat brush 50mm (2in) wooden handle,carton,120,468.00,5,45,true,true
+S2,YW10620,P035,Nylon expansion plug 6x30 grey 100pcs/bag,carton,50,170.00,20,45,true,true
+S2,YW10622,P036,Nylon expansion plug 8x40 grey 100pcs/bag,carton,40,212.00,20,45,true,true
+S2,YW10630,P037,Nylon plug 8x60 w/ screw 10sets/bag,carton,100,320.00,10,45,true,true
+S2,YW10710,P038,Notched trowel 280x130 8x8mm teeth,carton,48,504.00,5,45,true,true
+S2,YW10711,P039,Notched trowel 280x130 10x10mm teeth,carton,48,518.40,3,45,true,true
+S2,YW10715,P040,Grout float rubber pad 240x100,carton,40,304.00,5,45,true,true
+S2,YW10720,P041,Putty knife 100mm (4in) s/s blade,carton,120,696.00,3,45,true,true
+S2,YW10735,P042,Caulking gun 9in skeleton frame,carton,24,187.20,20,45,true,true
+S2,YW10760,P018,Masking tape crepe 30mmx50m,carton,72,324.00,10,45,true,true
+S2,YW10761,P019,Masking tape crepe 50mmx50m,carton,48,345.60,10,45,true,true
+S2,YW10770,P053,Fibreglass mesh joint tape 48mmx20m self-adh.,carton,72,266.40,10,45,false,true
+S2,YW10810,P043,Alu. spirit level 600mm 3 vials,carton,30,465.00,3,50,true,true
+S2,YW10820,P044,Steel tape measure 5mx19mm,carton,120,900.00,3,50,true,true
+S2,YW10830,P045,Snap-off cutter knife 18mm,carton,144,748.80,3,45,true,true
+S2,YW10842,P046,Screwdriver PH2x100 CR-V,carton,120,720.00,5,45,true,true
+S2,YW10850,P047,Joiner's hammer 500g wooden handle,carton,24,336.00,2,50,true,true
+S2,YW10860,P048,Hand saw 450mm (18in) hardened teeth,carton,24,360.00,2,50,true,true
+S2,YW10910,P063,PVC skirting 55mm oak 2.5m,carton,20,120.00,15,60,true,true
+S2,YW10920,P064,Laminate floor fitting kit 22pcs,carton,40,400.00,4,45,true,true
+S2,YW11020,P021,Sanitary silicone sealant 280ml white,carton,24,228.00,30,60,true,true
+S2,YW11021,P022,Sanitary silicone sealant 280ml transparent,carton,24,235.20,30,60,true,true
+S2,YW11025,P023,Acrylic gap sealant 300ml white,carton,24,105.60,30,60,true,true
+S2,YW11030,P024,PU foam 750ml straw type,carton,12,138.00,50,60,true,true
+S2,YW11034,P025,Mounting adhesive 290ml white,carton,24,192.00,30,60,true,false
+S3,NB.TAD.25.C1,P005,"Cement tile adhesive C1 grey, 25kg/bag",bag,1,2.90,500,25,true,true
+S3,NB.TAD.25.C2,P006,"Flexible tile adhesive C2TE grey, 25kg/bag",bag,1,4.20,500,25,false,true
+S3,NB.GRT.2.GY,P007,"Cementitious tile grout grey, 2kg/bag",bag,1,1.60,200,25,true,true
+S3,NB.GRT.2.W,P008,"Cementitious tile grout white, 2kg/bag",bag,1,1.65,200,25,true,true
+S3,NB.EMU.5.W,P011,"Interior emulsion paint matt white, 5L/pail",pail,1,6.80,300,25,true,true
+S3,NB.EMU.10.W,P012,"Interior emulsion paint matt white, 10L/pail",pail,1,12.50,200,25,true,true
+S3,NB.BTH.5.W,P013,"Kitchen & bath emulsion anti-mould semi-matt white, 5L/pail",pail,1,10.20,200,35,true,true
+S3,NB.PRM.5.DP,P014,"Deep penetrating acrylic primer, 5L/can",can,1,2.90,150,25,true,true
+S3,NB.SIL.280.W,P021,"Sanitary silicone sealant anti-fungal white, 280ml",cartridge,1,1.05,2400,25,true,true
+S3,NB.SIL.280.C,P022,"Sanitary silicone sealant anti-fungal clear, 280ml",cartridge,1,1.05,2400,25,true,true
+S3,NB.ACR.300.W,P023,"Acrylic sealant paintable white, 300ml",cartridge,1,0.62,2400,25,true,true
+S3,NB.PUF.750.S,P024,"PU foam straw grade, 750ml",can,1,2.05,1200,30,true,true
+S3,NB.ADH.290.W,P025,"Construction adhesive solvent-free white, 290ml",cartridge,1,1.35,1200,25,true,true
+S3,NB.FIL.5.JT,P026,"Gypsum jointing compound powder, 5kg/bag",bag,1,1.55,400,25,true,true
+S3,NB.FIL.25.JT,P027,"Gypsum jointing compound powder, 25kg/bag",bag,1,4.90,200,25,true,true
+S3,NB.FIL.5.RM,P028,"Ready-mixed finishing putty, 5kg/pail",pail,1,2.40,300,30,true,true
+S3,NB.WPM.5.GY,P029,"Liquid waterproofing membrane 1K grey, 5kg/pail",pail,1,7.60,100,35,true,true
+S3,NB.ACC.SP.2,P009,"Tile spacers cross type 2mm, 200pcs/bag",bag,1,0.62,1000,40,true,true
+S3,NB.ACC.RL.18,P015,"Roller set w/ frame polyester sleeve, 18cm",pc,1,1.55,500,25,true,true
+S3,NB.ACC.RL.25,P016,"Roller set w/ frame polyester sleeve, 25cm",pc,1,1.90,500,25,true,true
+S3,NB.ACC.TR.32,P017,"Paint tray PP, 32x35cm",pc,1,0.95,500,25,true,true
+S3,NB.ACC.MT.30,P018,"Painters masking tape, 30mm x 50m",roll,1,0.90,720,25,true,true
+S3,NB.ACC.MT.50,P019,"Painters masking tape, 50mm x 50m",roll,1,1.45,480,25,true,true
+S3,NB.ACC.BR.50,P020,"Flat paint brush mixed bristle, 50mm",pc,1,0.80,600,25,true,false
+S3,NB.ACC.NT.8,P038,"Notched trowel stainless, 8mm",pc,1,2.20,300,40,true,true
+S3,NB.ACC.GF.240,P040,"Rubber grouting float, 240x100mm",pc,1,1.60,300,40,true,true
+S3,NB.ACC.PK.100,P041,"Stainless putty knife, 100mm",pc,1,1.20,480,25,true,true
+S3,NB.ACC.CG.9,P042,"Skeleton caulking gun, 9in",pc,1,1.45,480,25,true,true
+S3,NB.ACC.TM.5,P044,"Tape measure, 5m",pc,1,1.75,480,40,true,true
+S3,NB.ACC.UK.18,P045,"Snap-off knife, 18mm",pc,1,1.20,480,40,true,true
+S3,NB.ACC.JT.48,P053,"Self-adhesive fibreglass joint tape, 48mm x 20m",roll,1,0.75,720,25,true,true
+S4,LY-T-6001,P001,PORCELAIN FLOOR TILE 600X600 GREY MATT 4PCS/1.44M2 PER CTN,carton,1.44,12.80,100,35,true,true
+S4,LY-T-3060,P004,CERAMIC WALL TILE 300X600 WHITE GLOSSY 8PCS/1.44M2 PER CTN,carton,1.44,9.00,100,35,true,true
+S4,LY-C-2105,P005,TILE ADHESIVE C1 STANDARD 25KG,bag,1,3.40,200,35,true,true
+S4,LY-C-2110,P006,TILE ADHESIVE C2TE FLEXIBLE 25KG,bag,1,5.60,200,35,true,true
+S4,LY-C-2280,P021,SILICONE SEALANT SANITARY WHITE 280ML,pc,1,2.50,480,35,true,true
+S4,LY-C-2281,P022,SILICONE SEALANT SANITARY TRANSPARENT 280ML,pc,1,2.55,480,35,true,true
+S4,LY-C-2290,P025,MOUNTING ADHESIVE WHITE 290ML,pc,1,2.05,240,35,true,true
+S4,LY-C-2300,P023,ACRYLIC CAULK WHITE 300ML,pc,1,1.20,480,35,false,true
+S4,LY-C-2405,P026,GYPSUM JOINT FILLER 5KG,bag,1,2.40,100,35,true,true
+S4,LY-C-2425,P027,GYPSUM JOINT FILLER 25KG,bag,1,6.60,300,35,true,true
+S4,LY-C-2750,P024,PU FOAM 750ML,pc,1,2.90,240,35,true,true
+S4,LY-P-5005,P011,EMULSION PAINT INTERIOR MATT WHITE 5L,pail,1,10.50,60,35,true,true
+S4,LY-P-5020,P014,DEEP PRIMER ACRYLIC 5L,pc,1,4.40,100,35,true,false
+S4,LY-P-5118,P015,ROLLER BRUSH 7 INCH W/HANDLE,pc,1,2.10,200,35,true,true
+S4,LY-P-5132,P017,PAINT TRAY 320X350MM,pc,1,1.25,200,35,true,true
+S4,LY-P-5150,P019,MASKING TAPE 50MMX50M,roll,1,1.90,240,35,true,true
+S4,LY-P-5160,P020,FLAT PAINT BRUSH 2 INCH,pc,1,1.05,240,35,true,true
+S4,LY-H-3402,P009,TILE SPACER 2MM 200PCS/PACK 50PACKS/CTN,carton,50,40.00,10,35,true,true
+S4,LY-H-3403,P010,TILE SPACER 3MM 200PCS/PACK 50PACKS/CTN,carton,50,41.00,10,35,true,false
+S4,LY-H-3525,P030,DRYWALL SCREW 3.5X25 BLACK 200PCS/BOX 10BOXES/CTN,carton,10,12.50,20,35,true,true
+S4,LY-H-3535,P031,DRYWALL SCREW 3.5X35 BLACK 200PCS/BOX 10BOXES/CTN,carton,10,15.00,20,35,true,true
+S4,LY-H-3640,P032,CHIPBOARD SCREW 4.5X40 ZINC 100PCS/BOX 12BOXES/CTN,carton,12,20.40,20,35,true,true
+S4,LY-H-3660,P033,CHIPBOARD SCREW 4.5X60 ZINC 100PCS/BOX 12BOXES/CTN,carton,12,28.20,20,35,true,true
+S4,LY-H-3706,P035,NYLON PLUG 6X30 100PCS/BAG 20BAGS/CTN,carton,20,21.00,10,35,true,true
+S4,LY-H-3708,P036,NYLON PLUG 8X40 100PCS/BAG 20BAGS/CTN,carton,20,33.00,10,35,true,true
+S4,LY-H-3808,P038,NOTCHED TROWEL 8MM,pc,1,2.95,120,35,true,true
+S4,LY-H-3810,P039,NOTCHED TROWEL 10MM,pc,1,3.00,120,35,true,true
+S4,LY-H-3824,P040,GROUTING FLOAT RUBBER 240X100,pc,1,2.10,120,35,true,true
+S4,LY-H-3841,P041,PUTTY KNIFE STAINLESS 100MM,pc,1,1.65,240,35,true,true
+S4,LY-H-3850,P042,CAULKING GUN 9 INCH OPEN FRAME,pc,1,2.05,120,35,true,true
+S4,LY-H-3906,P043,ALUMINIUM LEVEL 600MM,pc,1,4.30,60,35,true,true
+S4,LY-H-3915,P044,MEASURING TAPE 5M,pc,1,2.10,120,35,true,true
+S4,LY-H-3918,P045,CUTTER KNIFE 18MM,pc,1,1.50,240,35,true,true
+S4,LY-H-3945,P048,HANDSAW 450MM,pc,1,4.20,60,35,true,true
+S4,LY-H-3950,P047,HAMMER 500G WOOD HANDLE,pc,1,3.80,60,35,true,true
+S4,LY-B-1250,P055,OSB/3 BOARD 12MM 1250X2500,sheet,1,6.90,100,40,true,true
+S4,LY-B-1251,P056,OSB/3 BOARD 18MM 1250X2500 40SHEETS/PALLET,pallet,40,408.00,2,40,true,true
+S4,LY-B-1375,P051,STEEL STUD CW75 0.5MM 3000MM 10PCS/BUNDLE,bundle,10,24.00,20,40,true,true
+S4,LY-B-1376,P052,STEEL TRACK UW75 0.5MM 3000MM 10PCS/BUNDLE,bundle,10,20.00,20,40,true,true
+S4,LY-B-1420,P053,FIBERGLASS MESH TAPE 48MMX20M,roll,1,1.05,240,35,true,true
+S4,LY-F-4108,P058,LAMINATE FLOORING 8MM AC4 OAK 1380X193 8PCS/2.131M2 PER CTN,carton,2.131,8.74,300,45,true,true
+S4,LY-F-4110,P059,LAMINATE FLOORING 10MM AC4 OAK 1380X193 7PCS/1.864M2 PER CTN,carton,1.864,9.88,300,45,true,true
+S4,LY-F-4202,P060,PE FOAM UNDERLAY 2MM 1X25M ROLL,roll,25,9.50,50,40,true,true
+S4,LY-F-4205,P061,XPS UNDERLAY 5MM 5M2/PACK,pack,1,4.20,100,40,true,true
+S4,LY-F-4355,P063,PVC SKIRTING OAK 55MM 2500MM 20PCS/CTN,carton,20,32.00,20,45,true,true
+S4,LY-F-4360,P062,MDF SKIRTING WHITE 60MM 2400MM 10PCS/BUNDLE,bundle,10,24.50,30,45,true,true
+S4,LY-F-4400,P064,FLOORING FITTING KIT 22PCS (BLOCK+PULL BAR+SPACERS),pc,1,2.90,100,40,false,true

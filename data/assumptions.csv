@@ -1,0 +1,5 @@
+key,value,note
+usd_to_eur,0.90,Fixed demo assumption and not a real or current rate: EUR per 1 USD
+cny_to_eur,0.13,Fixed demo assumption and not a real or current rate: EUR per 1 CNY
+duty_pct,5,Fixed demo assumption and not a real or current rate: import duty in percent on price plus freight
+vat_pct,21,Fixed demo assumption and not a real or current rate: Latvian VAT in percent included in retail prices
