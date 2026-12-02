@@ -44,9 +44,10 @@ point; if one is wrong, say so in your report.
 
 ## What to do
 
-1. Create a virtual environment in `.venv` and install `relate-db`. The
-   machine runs Windows. If no Windows build of the package installs, stop
-   here and report exactly what failed; do not work around it.
+1. Install `relate-db` with `pip` into the Python that is already on the
+   machine. Do not create a virtual environment; this project does not use
+   one. The machine runs Windows. If no Windows build of the package
+   installs, stop here and report exactly what failed; do not work around it.
 2. Create `requirements.txt` with `relate-db` pinned to the exact version you
    installed. This is the project's only third-party dependency so far, and an
    exception to the "standard library only" rule in the conventions.
@@ -94,7 +95,7 @@ do not try to fix it in this step.
 
 - Do not add any package other than `relate-db`.
 - Do not write loader code or touch `data/`.
-- `.venv` stays out of git (it is already ignored).
+- Do not create a virtual environment or change how Python is set up.
 
 ## Done when
 

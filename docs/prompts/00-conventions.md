@@ -89,6 +89,8 @@ Use these codes in every `unit` column: `gab` (piece), `m`, `m2`, `kg`, `l`,
 - Scripts are deterministic. Anything random uses a fixed seed, so running a
   script twice gives byte-identical output.
 - Scripts are run from the repository root.
+- No virtual environments. Packages are installed with `pip` into the Python
+  already on the machine.
 
 ## Scope
 
