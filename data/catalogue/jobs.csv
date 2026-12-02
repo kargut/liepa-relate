@@ -1,0 +1,7 @@
+id,name_lv,name_en,size_unit,description_en
+J01,Vannasistabas grīdas flīzēšana,Tile a bathroom floor,m2,Lay porcelain floor tiles on a primed and waterproofed bathroom floor. Size is the floor area.
+J02,Istabas sienu krāsošana,Paint the walls of a room,m2,"Fill small holes, prime the walls and paint them white in two coats. Size is the wall area to be painted."
+J03,Lamināta grīdas ieklāšana,Lay a laminate floor,m2,Lay a floating laminate floor on underlay and finish it with skirting boards. Size is the floor area.
+J04,Ģipškartona starpsienas izbūve,Build a plasterboard partition wall,m2,"Build a partition up to 2.6 m high on 75 mm metal profiles, with one layer of plasterboard on each face and mineral wool inside. Size is the area of one face of the wall."
+J05,Vannas šuves atjaunošana ar silikonu,Reseal a bathtub with silicone,,Cut out the old sealant around a bathtub and apply a new bead of sanitary silicone.
+J06,Sienas plaukta piestiprināšana,Hang a wall shelf,,Fix one wall shelf to a solid wall with plugs and screws.

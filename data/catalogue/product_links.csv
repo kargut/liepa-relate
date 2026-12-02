@@ -1,0 +1,71 @@
+from_id,to_id,type,note
+P001,P002,ALTERNATIVE_TO,"same tile, different colour"
+P001,P003,ALTERNATIVE_TO,"same grey porcelain, smaller format"
+P005,P006,ALTERNATIVE_TO,"same adhesive, flexible grade"
+P007,P008,ALTERNATIVE_TO,"same grout, different colour"
+P009,P010,ALTERNATIVE_TO,"same spacer, different joint width"
+P011,P012,ALTERNATIVE_TO,"same paint, different can size"
+P011,P013,ALTERNATIVE_TO,"white wall paint, damp-room grade"
+P012,P013,ALTERNATIVE_TO,"white wall paint, damp-room grade in 5 l cans"
+P015,P016,ALTERNATIVE_TO,"same roller, different width"
+P018,P019,ALTERNATIVE_TO,"same tape, different width"
+P021,P022,ALTERNATIVE_TO,"same silicone, different colour"
+P026,P027,ALTERNATIVE_TO,"same filler, different bag size"
+P030,P031,ALTERNATIVE_TO,"same screw, different length"
+P032,P033,ALTERNATIVE_TO,"same screw, different length"
+P033,P034,ALTERNATIVE_TO,"both fix timber, screw or nail"
+P035,P036,ALTERNATIVE_TO,"same plug, different diameter"
+P036,P037,ALTERNATIVE_TO,"same 8 mm plug, screw included"
+P038,P039,ALTERNATIVE_TO,"same trowel, different notch size"
+P049,P050,ALTERNATIVE_TO,"same board, moisture-resistant grade"
+P055,P056,ALTERNATIVE_TO,"same board, different thickness"
+P055,P057,ALTERNATIVE_TO,"same sheet size and thickness, plywood"
+P058,P059,ALTERNATIVE_TO,"same laminate, different thickness"
+P060,P061,ALTERNATIVE_TO,"underlay for laminate, different material"
+P062,P063,ALTERNATIVE_TO,"skirting board, different material and colour"
+P001,P006,USED_WITH,porcelain tile needs flexible adhesive
+P001,P007,USED_WITH,"grout for the joints, matching colour"
+P001,P010,USED_WITH,keeps 3 mm floor joints even
+P002,P006,USED_WITH,porcelain tile needs flexible adhesive
+P002,P010,USED_WITH,keeps 3 mm floor joints even
+P003,P006,USED_WITH,porcelain tile needs flexible adhesive
+P003,P007,USED_WITH,"grout for the joints, matching colour"
+P003,P010,USED_WITH,keeps 3 mm floor joints even
+P004,P005,USED_WITH,standard adhesive is enough for ceramic wall tile
+P004,P008,USED_WITH,"grout for the joints, matching colour"
+P004,P009,USED_WITH,keeps 2 mm wall joints even
+P005,P038,USED_WITH,adhesive is spread with a notched trowel
+P006,P039,USED_WITH,10 mm notch suits large floor tiles
+P007,P040,USED_WITH,grout is worked into the joints with a float
+P008,P040,USED_WITH,grout is worked into the joints with a float
+P011,P014,USED_WITH,primer goes on before the paint
+P011,P016,USED_WITH,wall paint is applied with a roller
+P011,P019,USED_WITH,"masks edges, frames and skirting"
+P012,P014,USED_WITH,primer goes on before the paint
+P012,P016,USED_WITH,wall paint is applied with a roller
+P013,P014,USED_WITH,primer goes on before the paint
+P013,P016,USED_WITH,wall paint is applied with a roller
+P015,P017,USED_WITH,roller is loaded from a tray
+P016,P017,USED_WITH,roller is loaded from a tray
+P021,P042,USED_WITH,cartridge needs a caulking gun
+P022,P042,USED_WITH,cartridge needs a caulking gun
+P023,P042,USED_WITH,cartridge needs a caulking gun
+P025,P042,USED_WITH,cartridge needs a caulking gun
+P026,P041,USED_WITH,filler is applied with a filling knife
+P027,P041,USED_WITH,filler is applied with a filling knife
+P049,P026,USED_WITH,fills the joints between boards
+P049,P030,USED_WITH,needed to fix the board to the profile
+P049,P051,USED_WITH,board is screwed to stud profiles
+P049,P053,USED_WITH,reinforces the joints between boards
+P050,P026,USED_WITH,fills the joints between boards
+P050,P030,USED_WITH,needed to fix the board to the profile
+P050,P051,USED_WITH,board is screwed to stud profiles
+P050,P053,USED_WITH,reinforces the joints between boards
+P051,P052,USED_WITH,studs stand in floor and ceiling tracks
+P052,P051,USED_WITH,tracks hold the studs
+P058,P060,USED_WITH,underlay goes under a floating laminate floor
+P058,P063,USED_WITH,"covers the gap at the wall, matching decor"
+P058,P064,USED_WITH,"spacers, tapping block and pull bar for laying"
+P059,P060,USED_WITH,underlay goes under a floating laminate floor
+P059,P063,USED_WITH,"covers the gap at the wall, matching decor"
+P059,P064,USED_WITH,"spacers, tapping block and pull bar for laying"
