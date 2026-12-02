@@ -64,10 +64,11 @@ a product whose id you already have (get_product), or to find what a repair job
 needs (list_jobs, then materials_for_job).
 
 Names are stored in Latvian and in English, and both are searched. Capital
-letters and diacritics do not matter. Latvian words have many endings, so
-searching by the stem of a word works best: flīz finds both "flīze" and
-"flīzes". A product is found when its names contain every word you send, so
-start with one or two words and add a word only to narrow a long list.
+letters and diacritics do not matter. A product is found when its names contain
+every word you send. The search knows no grammar, so a word in another form
+finds nothing: nails does not find "Wire nail", and flīzes does not find
+"flīze". So send the stem of each word, in either language: nail, flīz. Start
+with one or two words and add a word only to narrow a long list.
 
 Returns the products found, each with product_id, name_lv, name_en, unit,
 pack_size, retail_price_eur (for one unit, VAT included) and in_stock. Products
@@ -81,7 +82,7 @@ that finds nothing returns an empty list, not an error.
 
 | Name | Type | Required | Description |
 |---|---|---|---|
-| `text` | string, at most 200 characters | yes | Words from the name of the product, in Latvian or English, with or without diacritics. Use word stems. Example: flīz |
+| `text` | string, at most 200 characters | yes | Words from the name of the product, in Latvian or English, with or without diacritics. Use word stems in both languages: nail, not nails. Example: flīz |
 | `limit` | integer, 1 to 25 | no, default 10 | The largest number of products to return, from 1 to 25. Example: 10 |
 
 **Example call**

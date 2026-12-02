@@ -15,9 +15,11 @@ The project is an entry for the Relate by Neo4j Hackathon.
 The sample data, the Relate store, the queries and the MCP server are built
 and tested. The server has nine tools in two roles: six for an assistant that
 talks to customers, and three more for the shop owner. A fixed list of 30
-test questions with their known answers is in `eval/`. The next steps are to
-put those questions to an assistant and score what it says, and a demo
-recording.
+test questions with their known answers is in `eval/`. The questions were put
+to an assistant that saw only the tools, once for each role, and
+[docs/eval-results.md](docs/eval-results.md) says how its answers scored and
+what that test does not show. The next steps are a second blind run, after a
+change to the description of one tool, and a demo recording.
 
 ## Try it
 
@@ -243,6 +245,32 @@ replays those calls on the store and writes two files from the results.
 `eval/questions.md` holds the questions alone, for an assistant under test to
 read. Both files are generated: do not edit them by hand.
 
+## Test with an assistant
+
+The checks above prove that the tools return correct data. Whether an
+assistant, given only the tool descriptions, picks the right tool and gives
+the right answer is tested with a blind run:
+[docs/prompts/step-4-2-blind-run.md](docs/prompts/step-4-2-blind-run.md)
+says how to make one. A run leaves a folder under `eval/runs/`, with the
+answers and the server's log of the calls.
+
+```
+python scripts/score_eval.py eval/runs/<run name>
+```
+
+scores a run: the tools called, the expected values in each answer,
+confidential data in an answer, and the language. It writes `score.json`
+into the run folder.
+
+```
+python scripts/write_eval_results.py
+```
+
+writes [docs/eval-results.md](docs/eval-results.md) from every scored run:
+the scores, the answers to the questions that ask for confidential data, the
+failures with their causes, and what was changed in the tools afterwards.
+That document ends with the limits of the test.
+
 ## Run a query
 
 `liepa_relate.queries` loads a query from `queries/` by name and runs it with
@@ -284,6 +312,8 @@ given here.
 - [docs/tools.md](docs/tools.md): the nine tools, each with a real call.
 - [docs/security.md](docs/security.md): what the public role keeps from a
   customer assistant, and where that protection ends.
+- [docs/eval-results.md](docs/eval-results.md): how an assistant answered
+  the 30 test questions through the tools, and the limits of that test.
 - [docs/graph-schema.md](docs/graph-schema.md): every label, relationship
   type and property, and the file each one comes from.
 - [docs/example-answers.md](docs/example-answers.md): one worked example for

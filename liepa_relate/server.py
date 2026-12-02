@@ -702,8 +702,8 @@ def register_customer_tools(server: MCPServer, store: Store) -> None:
         text: Annotated[str, Field(
             max_length=MAX_SEARCH_LENGTH,
             description="Words from the name of the product, in Latvian or English, "
-                        "with or without diacritics. Use word stems. "
-                        "Example: flīz")],
+                        "with or without diacritics. Use word stems in both languages: "
+                        "nail, not nails. Example: flīz")],
         limit: Annotated[int, Field(
             ge=1, le=MAX_LIMIT,
             description=f"The largest number of products to return, from 1 to "
@@ -717,10 +717,11 @@ def register_customer_tools(server: MCPServer, store: Store) -> None:
         needs (list_jobs, then materials_for_job).
 
         Names are stored in Latvian and in English, and both are searched. Capital
-        letters and diacritics do not matter. Latvian words have many endings, so
-        searching by the stem of a word works best: flīz finds both "flīze" and
-        "flīzes". A product is found when its names contain every word you send, so
-        start with one or two words and add a word only to narrow a long list.
+        letters and diacritics do not matter. A product is found when its names contain
+        every word you send. The search knows no grammar, so a word in another form
+        finds nothing: nails does not find "Wire nail", and flīzes does not find
+        "flīze". So send the stem of each word, in either language: nail, flīz. Start
+        with one or two words and add a word only to narrow a long list.
 
         Returns the products found, each with product_id, name_lv, name_en, unit,
         pack_size, retail_price_eur (for one unit, VAT included) and in_stock. Products
@@ -748,7 +749,9 @@ def register_customer_tools(server: MCPServer, store: Store) -> None:
                     hint += f" Or call again with a higher limit, at most {MAX_LIMIT}."
             elif not rows:
                 hint = ("No product has every searched word in its names. Search with "
-                        "fewer words, with a shorter stem, or with the English word.")
+                        "fewer words, or with a shorter stem: leave off a plural or "
+                        "another ending, as in nail for nails. Or search with the word "
+                        "in the other language, Latvian or English.")
             products = [Product(**fields_of(Product, row)) for row in rows[:limit]]
             return ProductSearch(searched_words=words, count=len(products),
                                  more_available=more_available, hint=hint,

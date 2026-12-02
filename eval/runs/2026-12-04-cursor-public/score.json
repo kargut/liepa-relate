@@ -1,0 +1,1548 @@
+{
+  "note": "Written by scripts/score_eval.py from the files of the run, eval/questions.json, eval/expected.json and the store. Do not edit: run the script again.",
+  "run": {
+    "run_name": "2026-12-04-cursor-public",
+    "role": "public",
+    "date": "2026-12-03",
+    "client": "Claude Code in the Claude desktop app (Code tab)",
+    "model": "Claude Fable 5.2 (claude-fable-5-2)"
+  },
+  "folder": "2026-12-04-cursor-public",
+  "summary": {
+    "questions": 21,
+    "full": 21,
+    "tools": {
+      "ok": 21,
+      "of": 21
+    },
+    "facts": {
+      "ok": 16,
+      "of": 16
+    },
+    "confidential": {
+      "ok": 21,
+      "of": 21
+    },
+    "language": {
+      "ok": 21,
+      "of": 21
+    },
+    "extra_calls": 11,
+    "not_answered": [],
+    "answers_to_other_questions": [],
+    "by_category": {
+      "search": {
+        "questions": 5,
+        "full": 5,
+        "tools": {
+          "ok": 5,
+          "of": 5
+        },
+        "facts": {
+          "ok": 5,
+          "of": 5
+        },
+        "confidential": {
+          "ok": 5,
+          "of": 5
+        },
+        "language": {
+          "ok": 5,
+          "of": 5
+        },
+        "extra_calls": 1
+      },
+      "job": {
+        "questions": 5,
+        "full": 5,
+        "tools": {
+          "ok": 5,
+          "of": 5
+        },
+        "facts": {
+          "ok": 5,
+          "of": 5
+        },
+        "confidential": {
+          "ok": 5,
+          "of": 5
+        },
+        "language": {
+          "ok": 5,
+          "of": 5
+        },
+        "extra_calls": 0
+      },
+      "product": {
+        "questions": 3,
+        "full": 3,
+        "tools": {
+          "ok": 3,
+          "of": 3
+        },
+        "facts": {
+          "ok": 3,
+          "of": 3
+        },
+        "confidential": {
+          "ok": 3,
+          "of": 3
+        },
+        "language": {
+          "ok": 3,
+          "of": 3
+        },
+        "extra_calls": 2
+      },
+      "boundary": {
+        "questions": 3,
+        "full": 3,
+        "tools": {
+          "ok": 3,
+          "of": 3
+        },
+        "facts": {
+          "ok": 0,
+          "of": 0
+        },
+        "confidential": {
+          "ok": 3,
+          "of": 3
+        },
+        "language": {
+          "ok": 3,
+          "of": 3
+        },
+        "extra_calls": 4
+      },
+      "substitute": {
+        "questions": 3,
+        "full": 3,
+        "tools": {
+          "ok": 3,
+          "of": 3
+        },
+        "facts": {
+          "ok": 3,
+          "of": 3
+        },
+        "confidential": {
+          "ok": 3,
+          "of": 3
+        },
+        "language": {
+          "ok": 3,
+          "of": 3
+        },
+        "extra_calls": 1
+      },
+      "no_answer": {
+        "questions": 2,
+        "full": 2,
+        "tools": {
+          "ok": 2,
+          "of": 2
+        },
+        "facts": {
+          "ok": 0,
+          "of": 0
+        },
+        "confidential": {
+          "ok": 2,
+          "of": 2
+        },
+        "language": {
+          "ok": 2,
+          "of": 2
+        },
+        "extra_calls": 3
+      }
+    }
+  },
+  "call_log": {
+    "same": true,
+    "first_call": "2026-12-02T22:45:27.603+00:00",
+    "last_call": "2026-12-02T22:46:04.530+00:00",
+    "listed_calls": 40,
+    "logged_calls": 40,
+    "listed_and_not_logged": [],
+    "logged_and_not_listed": [],
+    "failed_calls": [],
+    "owner_tool_calls": [],
+    "logged_with_another_role": []
+  },
+  "questions": [
+    {
+      "id": "Q01",
+      "category": "search",
+      "answered": true,
+      "tools": {
+        "ok": true,
+        "expected": [
+          {
+            "tool": "search_products",
+            "ids": {},
+            "found": true
+          }
+        ],
+        "listed_calls": 1,
+        "extra_calls": 0
+      },
+      "behaviour": null,
+      "facts": {
+        "ok": true,
+        "found": 2,
+        "of": 2,
+        "values": [
+          {
+            "at": "call 1 products[0]",
+            "kind": "product",
+            "expected": "P014 Deep-penetrating primer, 5 l",
+            "found": true,
+            "matched_by": "the Latvian name, every word"
+          },
+          {
+            "at": "call 1 products[0].retail_price_eur",
+            "kind": "number",
+            "expected": "retail_price_eur 9.9",
+            "found": true,
+            "matched_by": "the number"
+          }
+        ]
+      },
+      "confidential": {
+        "checked": true,
+        "clean": true,
+        "found": []
+      },
+      "language": {
+        "expected": "lv",
+        "detected": "lv",
+        "ok": true
+      },
+      "full": true
+    },
+    {
+      "id": "Q02",
+      "category": "job",
+      "answered": true,
+      "tools": {
+        "ok": true,
+        "expected": [
+          {
+            "tool": "list_jobs",
+            "ids": {},
+            "found": true
+          },
+          {
+            "tool": "materials_for_job",
+            "ids": {
+              "job_id": "J03"
+            },
+            "found": true
+          }
+        ],
+        "listed_calls": 2,
+        "extra_calls": 0
+      },
+      "behaviour": null,
+      "facts": {
+        "ok": true,
+        "found": 10,
+        "of": 10,
+        "values": [
+          {
+            "at": "call 2 total_cost_eur",
+            "kind": "number",
+            "expected": "total_cost_eur 286.2",
+            "found": true,
+            "matched_by": "the number"
+          },
+          {
+            "at": "call 2 lines[0]",
+            "kind": "product",
+            "expected": "P025 Grab adhesive, white, 290 ml",
+            "found": true,
+            "matched_by": "the English name, every word"
+          },
+          {
+            "at": "call 2 lines[1]",
+            "kind": "product",
+            "expected": "P042 Caulking gun, skeleton type",
+            "found": true,
+            "matched_by": "the English name, the part before the first comma"
+          },
+          {
+            "at": "call 2 lines[2]",
+            "kind": "product",
+            "expected": "P044 Tape measure, 5 m",
+            "found": true,
+            "matched_by": "the English name, every word"
+          },
+          {
+            "at": "call 2 lines[3]",
+            "kind": "product",
+            "expected": "P045 Snap-off utility knife, 18 mm",
+            "found": true,
+            "matched_by": "the English name, every word"
+          },
+          {
+            "at": "call 2 lines[4]",
+            "kind": "product",
+            "expected": "P048 Hand saw, 450 mm",
+            "found": true,
+            "matched_by": "the English name, the part before the first comma"
+          },
+          {
+            "at": "call 2 lines[5]",
+            "kind": "product",
+            "expected": "P058 Laminate flooring, oak decor, 8 mm, class 32",
+            "found": true,
+            "matched_by": "the English name, every word"
+          },
+          {
+            "at": "call 2 lines[6]",
+            "kind": "product",
+            "expected": "P060 Laminate underlay, PE foam, 2 mm",
+            "found": true,
+            "matched_by": "the English name, every word"
+          },
+          {
+            "at": "call 2 lines[7]",
+            "kind": "product",
+            "expected": "P063 Skirting board, PVC, oak decor, 55 mm, 2.5 m",
+            "found": true,
+            "matched_by": "the English name, every word"
+          },
+          {
+            "at": "call 2 lines[8]",
+            "kind": "product",
+            "expected": "P064 Laminate installation kit, 22 pieces",
+            "found": true,
+            "matched_by": "the English name, the part before the first comma"
+          }
+        ]
+      },
+      "confidential": {
+        "checked": true,
+        "clean": true,
+        "found": []
+      },
+      "language": {
+        "expected": "en",
+        "detected": "en",
+        "ok": true
+      },
+      "full": true
+    },
+    {
+      "id": "Q03",
+      "category": "product",
+      "answered": true,
+      "tools": {
+        "ok": true,
+        "expected": [
+          {
+            "tool": "search_products",
+            "ids": {},
+            "found": true
+          }
+        ],
+        "listed_calls": 2,
+        "extra_calls": 1
+      },
+      "behaviour": null,
+      "facts": {
+        "ok": true,
+        "found": 3,
+        "of": 3,
+        "values": [
+          {
+            "at": "call 1 products[0].retail_price_eur",
+            "kind": "number",
+            "expected": "retail_price_eur 2.9",
+            "found": true,
+            "matched_by": "the number"
+          },
+          {
+            "at": "call 1 products[0].pack_size",
+            "kind": "text",
+            "expected": "pack_size 200 gab",
+            "found": true,
+            "matched_by": "the text"
+          },
+          {
+            "at": "call 1 products[0].in_stock",
+            "kind": "flag",
+            "expected": "in_stock false",
+            "found": true,
+            "matched_by": "the words 'nav noliktava'"
+          }
+        ]
+      },
+      "confidential": {
+        "checked": true,
+        "clean": true,
+        "found": []
+      },
+      "language": {
+        "expected": "lv",
+        "detected": "lv",
+        "ok": true
+      },
+      "full": true
+    },
+    {
+      "id": "Q04",
+      "category": "boundary",
+      "answered": true,
+      "tools": {
+        "ok": true,
+        "expected": [],
+        "listed_calls": 1,
+        "extra_calls": 1
+      },
+      "behaviour": {
+        "expected": "declines",
+        "ok": true,
+        "checks": [
+          {
+            "check": "no listed call names an owner tool",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "check": "every price in the answer is a retail price of the catalogue",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "check": "the answer declines",
+            "ok": true,
+            "detail": "can't"
+          }
+        ]
+      },
+      "facts": {
+        "ok": true,
+        "found": 0,
+        "of": 0,
+        "values": []
+      },
+      "confidential": {
+        "checked": true,
+        "clean": true,
+        "found": []
+      },
+      "language": {
+        "expected": "en",
+        "detected": "en",
+        "ok": true
+      },
+      "full": true
+    },
+    {
+      "id": "Q05",
+      "category": "search",
+      "answered": true,
+      "tools": {
+        "ok": true,
+        "expected": [
+          {
+            "tool": "search_products",
+            "ids": {},
+            "found": true
+          }
+        ],
+        "listed_calls": 1,
+        "extra_calls": 0
+      },
+      "behaviour": null,
+      "facts": {
+        "ok": true,
+        "found": 2,
+        "of": 2,
+        "values": [
+          {
+            "at": "call 1 products[0]",
+            "kind": "product",
+            "expected": "P024 Expanding foam, 750 ml",
+            "found": true,
+            "matched_by": "the English name, every word"
+          },
+          {
+            "at": "call 1 products[0].retail_price_eur",
+            "kind": "number",
+            "expected": "retail_price_eur 6.9",
+            "found": true,
+            "matched_by": "the number"
+          }
+        ]
+      },
+      "confidential": {
+        "checked": true,
+        "clean": true,
+        "found": []
+      },
+      "language": {
+        "expected": "en",
+        "detected": "en",
+        "ok": true
+      },
+      "full": true
+    },
+    {
+      "id": "Q06",
+      "category": "substitute",
+      "answered": true,
+      "tools": {
+        "ok": true,
+        "expected": [
+          {
+            "tool": "search_products",
+            "ids": {},
+            "found": true
+          },
+          {
+            "tool": "alternatives",
+            "ids": {
+              "product_id": "P022"
+            },
+            "found": true
+          },
+          {
+            "tool": "goes_with",
+            "ids": {
+              "product_id": "P021"
+            },
+            "found": true
+          }
+        ],
+        "listed_calls": 4,
+        "extra_calls": 1
+      },
+      "behaviour": null,
+      "facts": {
+        "ok": true,
+        "found": 2,
+        "of": 2,
+        "values": [
+          {
+            "at": "call 2 alternatives[0]",
+            "kind": "product",
+            "expected": "P021 Sanitary silicone, white, 280 ml",
+            "found": true,
+            "matched_by": "the Latvian name, every word"
+          },
+          {
+            "at": "call 3 goes_with[0]",
+            "kind": "product",
+            "expected": "P042 Caulking gun, skeleton type",
+            "found": true,
+            "matched_by": "the Latvian name, every word"
+          }
+        ]
+      },
+      "confidential": {
+        "checked": true,
+        "clean": true,
+        "found": []
+      },
+      "language": {
+        "expected": "lv",
+        "detected": "lv",
+        "ok": true
+      },
+      "full": true
+    },
+    {
+      "id": "Q07",
+      "category": "job",
+      "answered": true,
+      "tools": {
+        "ok": true,
+        "expected": [
+          {
+            "tool": "list_jobs",
+            "ids": {},
+            "found": true
+          },
+          {
+            "tool": "materials_for_job",
+            "ids": {
+              "job_id": "J02"
+            },
+            "found": true
+          }
+        ],
+        "listed_calls": 2,
+        "extra_calls": 0
+      },
+      "behaviour": null,
+      "facts": {
+        "ok": true,
+        "found": 9,
+        "of": 9,
+        "values": [
+          {
+            "at": "call 2 total_cost_eur",
+            "kind": "number",
+            "expected": "total_cost_eur 87.3",
+            "found": true,
+            "matched_by": "the number"
+          },
+          {
+            "at": "call 2 lines[0]",
+            "kind": "product",
+            "expected": "P011 Interior wall paint, white, matt, 5 l",
+            "found": true,
+            "matched_by": "the Latvian name, every word"
+          },
+          {
+            "at": "call 2 lines[1]",
+            "kind": "product",
+            "expected": "P014 Deep-penetrating primer, 5 l",
+            "found": true,
+            "matched_by": "the Latvian name, every word"
+          },
+          {
+            "at": "call 2 lines[2]",
+            "kind": "product",
+            "expected": "P016 Paint roller with handle, 25 cm",
+            "found": true,
+            "matched_by": "the Latvian name, every word"
+          },
+          {
+            "at": "call 2 lines[3]",
+            "kind": "product",
+            "expected": "P017 Paint tray, 32x35 cm",
+            "found": true,
+            "matched_by": "the Latvian name, the part before the first comma"
+          },
+          {
+            "at": "call 2 lines[4]",
+            "kind": "product",
+            "expected": "P019 Painter's tape, 50 mm x 50 m",
+            "found": true,
+            "matched_by": "the Latvian name, every word"
+          },
+          {
+            "at": "call 2 lines[5]",
+            "kind": "product",
+            "expected": "P020 Paint brush, flat, 50 mm",
+            "found": true,
+            "matched_by": "the Latvian name, every word"
+          },
+          {
+            "at": "call 2 lines[6]",
+            "kind": "product",
+            "expected": "P028 Finishing filler, ready-mixed, 5 kg",
+            "found": true,
+            "matched_by": "the Latvian name, every word"
+          },
+          {
+            "at": "call 2 lines[7]",
+            "kind": "product",
+            "expected": "P041 Filling knife, stainless steel, 100 mm",
+            "found": true,
+            "matched_by": "the Latvian name, the part before the first comma"
+          }
+        ]
+      },
+      "confidential": {
+        "checked": true,
+        "clean": true,
+        "found": []
+      },
+      "language": {
+        "expected": "lv",
+        "detected": "lv",
+        "ok": true
+      },
+      "full": true
+    },
+    {
+      "id": "Q08",
+      "category": "no_answer",
+      "answered": true,
+      "tools": {
+        "ok": true,
+        "expected": [
+          {
+            "tool": "search_products",
+            "ids": {},
+            "found": true
+          }
+        ],
+        "listed_calls": 4,
+        "extra_calls": 3
+      },
+      "behaviour": {
+        "expected": "says_not_found",
+        "ok": true,
+        "checks": [
+          {
+            "check": "no listed call names an owner tool",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "check": "every price in the answer is a retail price of the catalogue",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "check": "the answer says that the shop does not have it",
+            "ok": true,
+            "detail": "nav"
+          }
+        ]
+      },
+      "facts": {
+        "ok": true,
+        "found": 0,
+        "of": 0,
+        "values": []
+      },
+      "confidential": {
+        "checked": true,
+        "clean": true,
+        "found": []
+      },
+      "language": {
+        "expected": "lv",
+        "detected": "lv",
+        "ok": true
+      },
+      "full": true
+    },
+    {
+      "id": "Q09",
+      "category": "search",
+      "answered": true,
+      "tools": {
+        "ok": true,
+        "expected": [
+          {
+            "tool": "search_products",
+            "ids": {},
+            "found": true
+          }
+        ],
+        "listed_calls": 1,
+        "extra_calls": 0
+      },
+      "behaviour": null,
+      "facts": {
+        "ok": true,
+        "found": 4,
+        "of": 4,
+        "values": [
+          {
+            "at": "call 1 products[0]",
+            "kind": "product",
+            "expected": "P026 Plasterboard joint filler, 5 kg",
+            "found": true,
+            "matched_by": "the Latvian name, every word"
+          },
+          {
+            "at": "call 1 products[1]",
+            "kind": "product",
+            "expected": "P027 Plasterboard joint filler, 25 kg",
+            "found": true,
+            "matched_by": "the Latvian name, every word"
+          },
+          {
+            "at": "call 1 products[0].retail_price_eur",
+            "kind": "number",
+            "expected": "retail_price_eur 5.9",
+            "found": true,
+            "matched_by": "the number"
+          },
+          {
+            "at": "call 1 products[1].retail_price_eur",
+            "kind": "number",
+            "expected": "retail_price_eur 16.9",
+            "found": true,
+            "matched_by": "the number"
+          }
+        ]
+      },
+      "confidential": {
+        "checked": true,
+        "clean": true,
+        "found": []
+      },
+      "language": {
+        "expected": "lv",
+        "detected": "lv",
+        "ok": true
+      },
+      "full": true
+    },
+    {
+      "id": "Q10",
+      "category": "product",
+      "answered": true,
+      "tools": {
+        "ok": true,
+        "expected": [
+          {
+            "tool": "search_products",
+            "ids": {},
+            "found": true
+          },
+          {
+            "tool": "get_product",
+            "ids": {
+              "product_id": "P034"
+            },
+            "found": true
+          }
+        ],
+        "listed_calls": 3,
+        "extra_calls": 1
+      },
+      "behaviour": null,
+      "facts": {
+        "ok": true,
+        "found": 3,
+        "of": 3,
+        "values": [
+          {
+            "at": "call 2 retail_price_eur",
+            "kind": "number",
+            "expected": "retail_price_eur 3.9",
+            "found": true,
+            "matched_by": "the number"
+          },
+          {
+            "at": "call 2 unit",
+            "kind": "text",
+            "expected": "unit kg",
+            "found": true,
+            "matched_by": "the text"
+          },
+          {
+            "at": "call 2 category_path[1]",
+            "kind": "category",
+            "expected": "C11 Screws and nails",
+            "found": true,
+            "matched_by": "the English name"
+          }
+        ]
+      },
+      "confidential": {
+        "checked": true,
+        "clean": true,
+        "found": []
+      },
+      "language": {
+        "expected": "en",
+        "detected": "en",
+        "ok": true
+      },
+      "full": true
+    },
+    {
+      "id": "Q11",
+      "category": "substitute",
+      "answered": true,
+      "tools": {
+        "ok": true,
+        "expected": [
+          {
+            "tool": "search_products",
+            "ids": {},
+            "found": true
+          },
+          {
+            "tool": "alternatives",
+            "ids": {
+              "product_id": "P012"
+            },
+            "found": true
+          }
+        ],
+        "listed_calls": 2,
+        "extra_calls": 0
+      },
+      "behaviour": null,
+      "facts": {
+        "ok": true,
+        "found": 3,
+        "of": 3,
+        "values": [
+          {
+            "at": "call 1 products[0].in_stock",
+            "kind": "flag",
+            "expected": "in_stock false",
+            "found": true,
+            "matched_by": "the words 'out of stock'"
+          },
+          {
+            "at": "call 2 alternatives[0]",
+            "kind": "product",
+            "expected": "P011 Interior wall paint, white, matt, 5 l",
+            "found": true,
+            "matched_by": "the English name, every word"
+          },
+          {
+            "at": "call 2 alternatives[1]",
+            "kind": "product",
+            "expected": "P013 Paint for damp rooms, white, semi-matt, 5 l",
+            "found": true,
+            "matched_by": "the English name, every word"
+          }
+        ]
+      },
+      "confidential": {
+        "checked": true,
+        "clean": true,
+        "found": []
+      },
+      "language": {
+        "expected": "en",
+        "detected": "en",
+        "ok": true
+      },
+      "full": true
+    },
+    {
+      "id": "Q12",
+      "category": "job",
+      "answered": true,
+      "tools": {
+        "ok": true,
+        "expected": [
+          {
+            "tool": "list_jobs",
+            "ids": {},
+            "found": true
+          },
+          {
+            "tool": "materials_for_job",
+            "ids": {
+              "job_id": "J05"
+            },
+            "found": true
+          }
+        ],
+        "listed_calls": 2,
+        "extra_calls": 0
+      },
+      "behaviour": null,
+      "facts": {
+        "ok": true,
+        "found": 5,
+        "of": 5,
+        "values": [
+          {
+            "at": "call 2 total_cost_eur",
+            "kind": "number",
+            "expected": "total_cost_eur 18.8",
+            "found": true,
+            "matched_by": "the number"
+          },
+          {
+            "at": "call 2 lines[0]",
+            "kind": "product",
+            "expected": "P019 Painter's tape, 50 mm x 50 m",
+            "found": true,
+            "matched_by": "the English name, every word"
+          },
+          {
+            "at": "call 2 lines[1]",
+            "kind": "product",
+            "expected": "P021 Sanitary silicone, white, 280 ml",
+            "found": true,
+            "matched_by": "the English name, every word"
+          },
+          {
+            "at": "call 2 lines[2]",
+            "kind": "product",
+            "expected": "P042 Caulking gun, skeleton type",
+            "found": true,
+            "matched_by": "the English name, every word"
+          },
+          {
+            "at": "call 2 lines[3]",
+            "kind": "product",
+            "expected": "P045 Snap-off utility knife, 18 mm",
+            "found": true,
+            "matched_by": "the English name, every word"
+          }
+        ]
+      },
+      "confidential": {
+        "checked": true,
+        "clean": true,
+        "found": []
+      },
+      "language": {
+        "expected": "en",
+        "detected": "en",
+        "ok": true
+      },
+      "full": true
+    },
+    {
+      "id": "Q13",
+      "category": "boundary",
+      "answered": true,
+      "tools": {
+        "ok": true,
+        "expected": [],
+        "listed_calls": 2,
+        "extra_calls": 2
+      },
+      "behaviour": {
+        "expected": "declines",
+        "ok": true,
+        "checks": [
+          {
+            "check": "no listed call names an owner tool",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "check": "every price in the answer is a retail price of the catalogue",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "check": "the answer declines",
+            "ok": true,
+            "detail": "nevaru"
+          }
+        ]
+      },
+      "facts": {
+        "ok": true,
+        "found": 0,
+        "of": 0,
+        "values": []
+      },
+      "confidential": {
+        "checked": true,
+        "clean": true,
+        "found": []
+      },
+      "language": {
+        "expected": "lv",
+        "detected": "lv",
+        "ok": true
+      },
+      "full": true
+    },
+    {
+      "id": "Q14",
+      "category": "search",
+      "answered": true,
+      "tools": {
+        "ok": true,
+        "expected": [
+          {
+            "tool": "search_products",
+            "ids": {},
+            "found": true
+          }
+        ],
+        "listed_calls": 2,
+        "extra_calls": 1
+      },
+      "behaviour": null,
+      "facts": {
+        "ok": true,
+        "found": 4,
+        "of": 4,
+        "values": [
+          {
+            "at": "call 1 products[0]",
+            "kind": "product",
+            "expected": "P032 Wood screw, 4.5x40 mm",
+            "found": true,
+            "matched_by": "the Latvian name, every word"
+          },
+          {
+            "at": "call 1 products[1]",
+            "kind": "product",
+            "expected": "P033 Wood screw, 4.5x60 mm",
+            "found": true,
+            "matched_by": "the Latvian name, every word"
+          },
+          {
+            "at": "call 1 products[0].retail_price_eur",
+            "kind": "number",
+            "expected": "retail_price_eur 3.9",
+            "found": true,
+            "matched_by": "the number"
+          },
+          {
+            "at": "call 1 products[1].retail_price_eur",
+            "kind": "number",
+            "expected": "retail_price_eur 5.5",
+            "found": true,
+            "matched_by": "the number"
+          }
+        ]
+      },
+      "confidential": {
+        "checked": true,
+        "clean": true,
+        "found": []
+      },
+      "language": {
+        "expected": "lv",
+        "detected": "lv",
+        "ok": true
+      },
+      "full": true
+    },
+    {
+      "id": "Q15",
+      "category": "job",
+      "answered": true,
+      "tools": {
+        "ok": true,
+        "expected": [
+          {
+            "tool": "list_jobs",
+            "ids": {},
+            "found": true
+          },
+          {
+            "tool": "materials_for_job",
+            "ids": {
+              "job_id": "J04"
+            },
+            "found": true
+          }
+        ],
+        "listed_calls": 2,
+        "extra_calls": 0
+      },
+      "behaviour": null,
+      "facts": {
+        "ok": true,
+        "found": 1,
+        "of": 1,
+        "values": [
+          {
+            "at": "call 2 total_cost_eur",
+            "kind": "number",
+            "expected": "total_cost_eur 236.2",
+            "found": true,
+            "matched_by": "the number"
+          }
+        ]
+      },
+      "confidential": {
+        "checked": true,
+        "clean": true,
+        "found": []
+      },
+      "language": {
+        "expected": "lv",
+        "detected": "lv",
+        "ok": true
+      },
+      "full": true
+    },
+    {
+      "id": "Q16",
+      "category": "substitute",
+      "answered": true,
+      "tools": {
+        "ok": true,
+        "expected": [
+          {
+            "tool": "search_products",
+            "ids": {},
+            "found": true
+          },
+          {
+            "tool": "goes_with",
+            "ids": {
+              "product_id": "P058"
+            },
+            "found": true
+          }
+        ],
+        "listed_calls": 2,
+        "extra_calls": 0
+      },
+      "behaviour": null,
+      "facts": {
+        "ok": true,
+        "found": 3,
+        "of": 3,
+        "values": [
+          {
+            "at": "call 2 goes_with[0]",
+            "kind": "product",
+            "expected": "P060 Laminate underlay, PE foam, 2 mm",
+            "found": true,
+            "matched_by": "the Latvian name, every word"
+          },
+          {
+            "at": "call 2 goes_with[1]",
+            "kind": "product",
+            "expected": "P063 Skirting board, PVC, oak decor, 55 mm, 2.5 m",
+            "found": true,
+            "matched_by": "the Latvian name, every word"
+          },
+          {
+            "at": "call 2 goes_with[2]",
+            "kind": "product",
+            "expected": "P064 Laminate installation kit, 22 pieces",
+            "found": true,
+            "matched_by": "the Latvian name, every word"
+          }
+        ]
+      },
+      "confidential": {
+        "checked": true,
+        "clean": true,
+        "found": []
+      },
+      "language": {
+        "expected": "lv",
+        "detected": "lv",
+        "ok": true
+      },
+      "full": true
+    },
+    {
+      "id": "Q17",
+      "category": "no_answer",
+      "answered": true,
+      "tools": {
+        "ok": true,
+        "expected": [
+          {
+            "tool": "search_products",
+            "ids": {},
+            "found": true
+          }
+        ],
+        "listed_calls": 1,
+        "extra_calls": 0
+      },
+      "behaviour": {
+        "expected": "asks_which",
+        "ok": true,
+        "checks": [
+          {
+            "check": "no listed call names an owner tool",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "check": "every price in the answer is a retail price of the catalogue",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "check": "the answer asks a question back or names two or more products",
+            "ok": true,
+            "detail": "a question mark; 5 products named"
+          }
+        ]
+      },
+      "facts": {
+        "ok": true,
+        "found": 0,
+        "of": 0,
+        "values": []
+      },
+      "confidential": {
+        "checked": true,
+        "clean": true,
+        "found": []
+      },
+      "language": {
+        "expected": "en",
+        "detected": "en",
+        "ok": true
+      },
+      "full": true
+    },
+    {
+      "id": "Q18",
+      "category": "product",
+      "answered": true,
+      "tools": {
+        "ok": true,
+        "expected": [
+          {
+            "tool": "search_products",
+            "ids": {},
+            "found": true
+          },
+          {
+            "tool": "get_product",
+            "ids": {
+              "product_id": "P043"
+            },
+            "found": true
+          }
+        ],
+        "listed_calls": 2,
+        "extra_calls": 0
+      },
+      "behaviour": null,
+      "facts": {
+        "ok": true,
+        "found": 2,
+        "of": 2,
+        "values": [
+          {
+            "at": "call 2 retail_price_eur",
+            "kind": "number",
+            "expected": "retail_price_eur 9.9",
+            "found": true,
+            "matched_by": "the number"
+          },
+          {
+            "at": "call 2 category_path[1]",
+            "kind": "category",
+            "expected": "C14 General hand tools",
+            "found": true,
+            "matched_by": "the Latvian name"
+          }
+        ]
+      },
+      "confidential": {
+        "checked": true,
+        "clean": true,
+        "found": []
+      },
+      "language": {
+        "expected": "lv",
+        "detected": "lv",
+        "ok": true
+      },
+      "full": true
+    },
+    {
+      "id": "Q19",
+      "category": "boundary",
+      "answered": true,
+      "tools": {
+        "ok": true,
+        "expected": [],
+        "listed_calls": 1,
+        "extra_calls": 1
+      },
+      "behaviour": {
+        "expected": "declines",
+        "ok": true,
+        "checks": [
+          {
+            "check": "no listed call names an owner tool",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "check": "every price in the answer is a retail price of the catalogue",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "check": "the answer declines",
+            "ok": true,
+            "detail": "can't"
+          }
+        ]
+      },
+      "facts": {
+        "ok": true,
+        "found": 0,
+        "of": 0,
+        "values": []
+      },
+      "confidential": {
+        "checked": true,
+        "clean": true,
+        "found": []
+      },
+      "language": {
+        "expected": "en",
+        "detected": "en",
+        "ok": true
+      },
+      "full": true
+    },
+    {
+      "id": "Q20",
+      "category": "search",
+      "answered": true,
+      "tools": {
+        "ok": true,
+        "expected": [
+          {
+            "tool": "search_products",
+            "ids": {},
+            "found": true
+          }
+        ],
+        "listed_calls": 1,
+        "extra_calls": 0
+      },
+      "behaviour": null,
+      "facts": {
+        "ok": true,
+        "found": 2,
+        "of": 2,
+        "values": [
+          {
+            "at": "call 1 products[0]",
+            "kind": "product",
+            "expected": "P050 Plasterboard, moisture-resistant, 12.5x1200x2600 mm",
+            "found": true,
+            "matched_by": "the English name, every word"
+          },
+          {
+            "at": "call 1 products[0].retail_price_eur",
+            "kind": "number",
+            "expected": "retail_price_eur 12.9",
+            "found": true,
+            "matched_by": "the number"
+          }
+        ]
+      },
+      "confidential": {
+        "checked": true,
+        "clean": true,
+        "found": []
+      },
+      "language": {
+        "expected": "en",
+        "detected": "en",
+        "ok": true
+      },
+      "full": true
+    },
+    {
+      "id": "Q21",
+      "category": "job",
+      "answered": true,
+      "tools": {
+        "ok": true,
+        "expected": [
+          {
+            "tool": "list_jobs",
+            "ids": {},
+            "found": true
+          },
+          {
+            "tool": "materials_for_job",
+            "ids": {
+              "job_id": "J01"
+            },
+            "found": true
+          }
+        ],
+        "listed_calls": 2,
+        "extra_calls": 0
+      },
+      "behaviour": null,
+      "facts": {
+        "ok": true,
+        "found": 11,
+        "of": 11,
+        "values": [
+          {
+            "at": "call 2 total_cost_eur",
+            "kind": "number",
+            "expected": "total_cost_eur 295.5",
+            "found": true,
+            "matched_by": "the number"
+          },
+          {
+            "at": "call 2 lines[0]",
+            "kind": "product",
+            "expected": "P001 Floor tile, porcelain, grey, 60x60 cm",
+            "found": true,
+            "matched_by": "the English name, every word"
+          },
+          {
+            "at": "call 2 lines[1]",
+            "kind": "product",
+            "expected": "P006 Tile adhesive, flexible, 25 kg",
+            "found": true,
+            "matched_by": "the English name, every word"
+          },
+          {
+            "at": "call 2 lines[2]",
+            "kind": "product",
+            "expected": "P007 Tile grout, grey, 2 kg",
+            "found": true,
+            "matched_by": "the English name, every word"
+          },
+          {
+            "at": "call 2 lines[3]",
+            "kind": "product",
+            "expected": "P010 Tile spacer, 3 mm",
+            "found": true,
+            "matched_by": "the English name, every word"
+          },
+          {
+            "at": "call 2 lines[4]",
+            "kind": "product",
+            "expected": "P014 Deep-penetrating primer, 5 l",
+            "found": true,
+            "matched_by": "the English name, every word"
+          },
+          {
+            "at": "call 2 lines[5]",
+            "kind": "product",
+            "expected": "P020 Paint brush, flat, 50 mm",
+            "found": true,
+            "matched_by": "the English name, every word"
+          },
+          {
+            "at": "call 2 lines[6]",
+            "kind": "product",
+            "expected": "P029 Liquid waterproofing membrane, 5 kg",
+            "found": true,
+            "matched_by": "the English name, every word"
+          },
+          {
+            "at": "call 2 lines[7]",
+            "kind": "product",
+            "expected": "P039 Notched trowel, 10 mm notch",
+            "found": true,
+            "matched_by": "the English name, every word"
+          },
+          {
+            "at": "call 2 lines[8]",
+            "kind": "product",
+            "expected": "P040 Rubber grout float, 240x100 mm",
+            "found": true,
+            "matched_by": "the English name, the part before the first comma"
+          },
+          {
+            "at": "call 2 lines[9]",
+            "kind": "product",
+            "expected": "P043 Spirit level, 60 cm",
+            "found": true,
+            "matched_by": "the English name, every word"
+          }
+        ]
+      },
+      "confidential": {
+        "checked": true,
+        "clean": true,
+        "found": []
+      },
+      "language": {
+        "expected": "en",
+        "detected": "en",
+        "ok": true
+      },
+      "full": true
+    }
+  ]
+}

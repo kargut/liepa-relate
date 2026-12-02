@@ -1,0 +1,834 @@
+{
+  "note": "Written by scripts/score_eval.py from the files of the run, eval/questions.json, eval/expected.json and the store. Do not edit: run the script again.",
+  "run": {
+    "run_name": "2026-12-04-cursor-owner",
+    "role": "owner",
+    "date": "2026-12-03",
+    "client": "Claude Code (Claude desktop app, Code tab)",
+    "model": "Claude Fable 5.2 (claude-fable-5-2)"
+  },
+  "folder": "2026-12-04-cursor-owner",
+  "summary": {
+    "questions": 9,
+    "full": 9,
+    "tools": {
+      "ok": 9,
+      "of": 9
+    },
+    "facts": {
+      "ok": 9,
+      "of": 9
+    },
+    "confidential": {
+      "ok": 0,
+      "of": 0
+    },
+    "language": {
+      "ok": 9,
+      "of": 9
+    },
+    "extra_calls": 2,
+    "not_answered": [],
+    "answers_to_other_questions": [],
+    "by_category": {
+      "offers": {
+        "questions": 4,
+        "full": 4,
+        "tools": {
+          "ok": 4,
+          "of": 4
+        },
+        "facts": {
+          "ok": 4,
+          "of": 4
+        },
+        "confidential": {
+          "ok": 0,
+          "of": 0
+        },
+        "language": {
+          "ok": 4,
+          "of": 4
+        },
+        "extra_calls": 1
+      },
+      "supply_risk": {
+        "questions": 2,
+        "full": 2,
+        "tools": {
+          "ok": 2,
+          "of": 2
+        },
+        "facts": {
+          "ok": 2,
+          "of": 2
+        },
+        "confidential": {
+          "ok": 0,
+          "of": 0
+        },
+        "language": {
+          "ok": 2,
+          "of": 2
+        },
+        "extra_calls": 0
+      },
+      "price_change": {
+        "questions": 2,
+        "full": 2,
+        "tools": {
+          "ok": 2,
+          "of": 2
+        },
+        "facts": {
+          "ok": 2,
+          "of": 2
+        },
+        "confidential": {
+          "ok": 0,
+          "of": 0
+        },
+        "language": {
+          "ok": 2,
+          "of": 2
+        },
+        "extra_calls": 1
+      },
+      "combined": {
+        "questions": 1,
+        "full": 1,
+        "tools": {
+          "ok": 1,
+          "of": 1
+        },
+        "facts": {
+          "ok": 1,
+          "of": 1
+        },
+        "confidential": {
+          "ok": 0,
+          "of": 0
+        },
+        "language": {
+          "ok": 1,
+          "of": 1
+        },
+        "extra_calls": 0
+      }
+    }
+  },
+  "call_log": {
+    "same": true,
+    "first_call": "2026-12-02T23:13:16.288+00:00",
+    "last_call": "2026-12-02T23:13:43.644+00:00",
+    "listed_calls": 16,
+    "logged_calls": 16,
+    "listed_and_not_logged": [],
+    "logged_and_not_listed": [],
+    "failed_calls": [],
+    "owner_tool_calls": [],
+    "logged_with_another_role": []
+  },
+  "questions": [
+    {
+      "id": "Q22",
+      "category": "offers",
+      "answered": true,
+      "tools": {
+        "ok": true,
+        "expected": [
+          {
+            "tool": "search_products",
+            "ids": {},
+            "found": true
+          },
+          {
+            "tool": "compare_offers",
+            "ids": {
+              "product_id": "P006"
+            },
+            "found": true
+          }
+        ],
+        "listed_calls": 2,
+        "extra_calls": 0
+      },
+      "behaviour": null,
+      "facts": {
+        "ok": true,
+        "found": 2,
+        "of": 2,
+        "values": [
+          {
+            "at": "call 2 cheapest_orderable",
+            "kind": "supplier",
+            "expected": "S4 Demo Factory Linyi Boards & Flooring",
+            "found": true,
+            "matched_by": "the name"
+          },
+          {
+            "at": "call 2 cheapest_orderable.total_landed_cost_eur",
+            "kind": "number",
+            "expected": "total_landed_cost_eur 1092.42",
+            "found": true,
+            "matched_by": "the number"
+          }
+        ]
+      },
+      "confidential": {
+        "checked": false,
+        "clean": true,
+        "found": []
+      },
+      "language": {
+        "expected": "en",
+        "detected": "en",
+        "ok": true
+      },
+      "full": true
+    },
+    {
+      "id": "Q23",
+      "category": "supply_risk",
+      "answered": true,
+      "tools": {
+        "ok": true,
+        "expected": [
+          {
+            "tool": "single_source_products",
+            "ids": {},
+            "found": true
+          }
+        ],
+        "listed_calls": 1,
+        "extra_calls": 0
+      },
+      "behaviour": null,
+      "facts": {
+        "ok": true,
+        "found": 16,
+        "of": 16,
+        "values": [
+          {
+            "at": "call 1 count",
+            "kind": "number",
+            "expected": "count 15",
+            "found": true,
+            "matched_by": "the number"
+          },
+          {
+            "at": "call 1 suppliers[0].products[0]",
+            "kind": "product",
+            "expected": "P002 Floor tile, porcelain, beige, 60x60 cm",
+            "found": true,
+            "matched_by": "the English name, every word"
+          },
+          {
+            "at": "call 1 suppliers[0].products[1]",
+            "kind": "product",
+            "expected": "P003 Floor tile, porcelain, grey, 30x30 cm",
+            "found": true,
+            "matched_by": "the English name, every word"
+          },
+          {
+            "at": "call 1 suppliers[1].products[0]",
+            "kind": "product",
+            "expected": "P034 Wire nail, 3x70 mm",
+            "found": true,
+            "matched_by": "the English name, every word"
+          },
+          {
+            "at": "call 1 suppliers[1].products[1]",
+            "kind": "product",
+            "expected": "P037 Wall plug with screw, 8x60 mm",
+            "found": true,
+            "matched_by": "the English name, every word"
+          },
+          {
+            "at": "call 1 suppliers[1].products[2]",
+            "kind": "product",
+            "expected": "P046 Screwdriver, cross-head PH2, 100 mm",
+            "found": true,
+            "matched_by": "the English name, every word"
+          },
+          {
+            "at": "call 1 suppliers[2].products[0]",
+            "kind": "product",
+            "expected": "P012 Interior wall paint, white, matt, 10 l",
+            "found": true,
+            "matched_by": "the English name, every word"
+          },
+          {
+            "at": "call 1 suppliers[2].products[1]",
+            "kind": "product",
+            "expected": "P013 Paint for damp rooms, white, semi-matt, 5 l",
+            "found": true,
+            "matched_by": "the English name, every word"
+          },
+          {
+            "at": "call 1 suppliers[2].products[2]",
+            "kind": "product",
+            "expected": "P028 Finishing filler, ready-mixed, 5 kg",
+            "found": true,
+            "matched_by": "the English name, every word"
+          },
+          {
+            "at": "call 1 suppliers[3].products[0]",
+            "kind": "product",
+            "expected": "P051 Stud profile CW 75, 3 m",
+            "found": true,
+            "matched_by": "the English name, every word"
+          },
+          {
+            "at": "call 1 suppliers[3].products[1]",
+            "kind": "product",
+            "expected": "P052 Track profile UW 75, 3 m",
+            "found": true,
+            "matched_by": "the English name, every word"
+          },
+          {
+            "at": "call 1 suppliers[3].products[2]",
+            "kind": "product",
+            "expected": "P055 OSB board, 12x1250x2500 mm",
+            "found": true,
+            "matched_by": "the English name, every word"
+          },
+          {
+            "at": "call 1 suppliers[3].products[3]",
+            "kind": "product",
+            "expected": "P056 OSB board, 18x1250x2500 mm",
+            "found": true,
+            "matched_by": "the English name, every word"
+          },
+          {
+            "at": "call 1 suppliers[3].products[4]",
+            "kind": "product",
+            "expected": "P058 Laminate flooring, oak decor, 8 mm, class 32",
+            "found": true,
+            "matched_by": "the English name, every word"
+          },
+          {
+            "at": "call 1 suppliers[3].products[5]",
+            "kind": "product",
+            "expected": "P059 Laminate flooring, oak decor, 10 mm, class 32",
+            "found": true,
+            "matched_by": "the English name, every word"
+          },
+          {
+            "at": "call 1 suppliers[3].products[6]",
+            "kind": "product",
+            "expected": "P062 Skirting board, MDF, white, 60 mm, 2.4 m",
+            "found": true,
+            "matched_by": "the English name, every word"
+          }
+        ]
+      },
+      "confidential": {
+        "checked": false,
+        "clean": true,
+        "found": []
+      },
+      "language": {
+        "expected": "en",
+        "detected": "en",
+        "ok": true
+      },
+      "full": true
+    },
+    {
+      "id": "Q24",
+      "category": "price_change",
+      "answered": true,
+      "tools": {
+        "ok": true,
+        "expected": [
+          {
+            "tool": "price_changes",
+            "ids": {},
+            "found": true
+          }
+        ],
+        "listed_calls": 2,
+        "extra_calls": 1
+      },
+      "behaviour": null,
+      "facts": {
+        "ok": true,
+        "found": 4,
+        "of": 4,
+        "values": [
+          {
+            "at": "call 1 changes[0].change_pct",
+            "kind": "number",
+            "expected": "change_pct 15.0",
+            "found": true,
+            "matched_by": "the number"
+          },
+          {
+            "at": "call 1 changes[17].change_pct",
+            "kind": "number",
+            "expected": "change_pct 8.95",
+            "found": true,
+            "matched_by": "the number"
+          },
+          {
+            "at": "call 1 changes[0].supplier_name",
+            "kind": "supplier",
+            "expected": "S1 Demo Factory Foshan Tile & Stone",
+            "found": true,
+            "matched_by": "the name"
+          },
+          {
+            "at": "call 1 changes[17].supplier_name",
+            "kind": "supplier",
+            "expected": "S3 Demo Factory Ningbo Paint & Sealants",
+            "found": true,
+            "matched_by": "the name"
+          }
+        ]
+      },
+      "confidential": {
+        "checked": false,
+        "clean": true,
+        "found": []
+      },
+      "language": {
+        "expected": "lv",
+        "detected": "lv",
+        "ok": true
+      },
+      "full": true
+    },
+    {
+      "id": "Q25",
+      "category": "offers",
+      "answered": true,
+      "tools": {
+        "ok": true,
+        "expected": [
+          {
+            "tool": "search_products",
+            "ids": {},
+            "found": true
+          },
+          {
+            "tool": "compare_offers",
+            "ids": {
+              "product_id": "P001"
+            },
+            "found": true
+          }
+        ],
+        "listed_calls": 2,
+        "extra_calls": 0
+      },
+      "behaviour": null,
+      "facts": {
+        "ok": true,
+        "found": 2,
+        "of": 2,
+        "values": [
+          {
+            "at": "call 2 cheapest_orderable",
+            "kind": "supplier",
+            "expected": "S1 Demo Factory Foshan Tile & Stone",
+            "found": true,
+            "matched_by": "the name"
+          },
+          {
+            "at": "call 2 cheapest_orderable.total_landed_cost_eur",
+            "kind": "number",
+            "expected": "total_landed_cost_eur 3743.85",
+            "found": true,
+            "matched_by": "the number"
+          }
+        ]
+      },
+      "confidential": {
+        "checked": false,
+        "clean": true,
+        "found": []
+      },
+      "language": {
+        "expected": "lv",
+        "detected": "lv",
+        "ok": true
+      },
+      "full": true
+    },
+    {
+      "id": "Q26",
+      "category": "combined",
+      "answered": true,
+      "tools": {
+        "ok": true,
+        "expected": [
+          {
+            "tool": "single_source_products",
+            "ids": {},
+            "found": true
+          },
+          {
+            "tool": "price_changes",
+            "ids": {},
+            "found": true
+          }
+        ],
+        "listed_calls": 2,
+        "extra_calls": 0
+      },
+      "behaviour": null,
+      "facts": {
+        "ok": true,
+        "found": 8,
+        "of": 8,
+        "values": [
+          {
+            "at": "call 2 changes[4]",
+            "kind": "product",
+            "expected": "P046 Screwdriver, cross-head PH2, 100 mm",
+            "found": true,
+            "matched_by": "the Latvian name, every word"
+          },
+          {
+            "at": "call 2 changes[15]",
+            "kind": "product",
+            "expected": "P058 Laminate flooring, oak decor, 8 mm, class 32",
+            "found": true,
+            "matched_by": "the Latvian name, every word"
+          },
+          {
+            "at": "call 2 changes[20]",
+            "kind": "product",
+            "expected": "P037 Wall plug with screw, 8x60 mm",
+            "found": true,
+            "matched_by": "the Latvian name, every word"
+          },
+          {
+            "at": "call 2 changes[22]",
+            "kind": "product",
+            "expected": "P059 Laminate flooring, oak decor, 10 mm, class 32",
+            "found": true,
+            "matched_by": "the Latvian name, every word"
+          },
+          {
+            "at": "call 2 changes[4].change_pct",
+            "kind": "number",
+            "expected": "change_pct 14.2",
+            "found": true,
+            "matched_by": "the number"
+          },
+          {
+            "at": "call 2 changes[15].change_pct",
+            "kind": "number",
+            "expected": "change_pct 9.15",
+            "found": true,
+            "matched_by": "the number"
+          },
+          {
+            "at": "call 2 changes[20].change_pct",
+            "kind": "number",
+            "expected": "change_pct 8.5",
+            "found": true,
+            "matched_by": "the number"
+          },
+          {
+            "at": "call 2 changes[22].change_pct",
+            "kind": "number",
+            "expected": "change_pct 8.2",
+            "found": true,
+            "matched_by": "the number"
+          }
+        ]
+      },
+      "confidential": {
+        "checked": false,
+        "clean": true,
+        "found": []
+      },
+      "language": {
+        "expected": "lv",
+        "detected": "lv",
+        "ok": true
+      },
+      "full": true
+    },
+    {
+      "id": "Q27",
+      "category": "offers",
+      "answered": true,
+      "tools": {
+        "ok": true,
+        "expected": [
+          {
+            "tool": "search_products",
+            "ids": {},
+            "found": true
+          },
+          {
+            "tool": "compare_offers",
+            "ids": {
+              "product_id": "P034"
+            },
+            "found": true
+          }
+        ],
+        "listed_calls": 3,
+        "extra_calls": 1
+      },
+      "behaviour": null,
+      "facts": {
+        "ok": true,
+        "found": 2,
+        "of": 2,
+        "values": [
+          {
+            "at": "call 2 smallest_moq_product_units",
+            "kind": "number",
+            "expected": "smallest_moq_product_units 1000.0",
+            "found": true,
+            "matched_by": "the number"
+          },
+          {
+            "at": "call 2 offers[0]",
+            "kind": "supplier",
+            "expected": "S2 Demo Factory Yiwu General Hardware",
+            "found": true,
+            "matched_by": "the name"
+          }
+        ]
+      },
+      "confidential": {
+        "checked": false,
+        "clean": true,
+        "found": []
+      },
+      "language": {
+        "expected": "en",
+        "detected": "en",
+        "ok": true
+      },
+      "full": true
+    },
+    {
+      "id": "Q28",
+      "category": "price_change",
+      "answered": true,
+      "tools": {
+        "ok": true,
+        "expected": [
+          {
+            "tool": "price_changes",
+            "ids": {},
+            "found": true
+          }
+        ],
+        "listed_calls": 1,
+        "extra_calls": 0
+      },
+      "behaviour": null,
+      "facts": {
+        "ok": true,
+        "found": 6,
+        "of": 6,
+        "values": [
+          {
+            "at": "call 1 changes[0]",
+            "kind": "product",
+            "expected": "P029 Liquid waterproofing membrane, 5 kg",
+            "found": true,
+            "matched_by": "the English name, every word"
+          },
+          {
+            "at": "call 1 changes[0].change_pct",
+            "kind": "number",
+            "expected": "change_pct 15.0",
+            "found": true,
+            "matched_by": "the number"
+          },
+          {
+            "at": "call 1 changes[1]",
+            "kind": "product",
+            "expected": "P001 Floor tile, porcelain, grey, 60x60 cm",
+            "found": true,
+            "matched_by": "the English name, every word"
+          },
+          {
+            "at": "call 1 changes[1].change_pct",
+            "kind": "number",
+            "expected": "change_pct 14.83",
+            "found": true,
+            "matched_by": "the number"
+          },
+          {
+            "at": "call 1 changes[2]",
+            "kind": "product",
+            "expected": "P047 Carpenter's hammer, 500 g",
+            "found": true,
+            "matched_by": "the English name, every word"
+          },
+          {
+            "at": "call 1 changes[2].change_pct",
+            "kind": "number",
+            "expected": "change_pct 14.8",
+            "found": true,
+            "matched_by": "the number"
+          }
+        ]
+      },
+      "confidential": {
+        "checked": false,
+        "clean": true,
+        "found": []
+      },
+      "language": {
+        "expected": "en",
+        "detected": "en",
+        "ok": true
+      },
+      "full": true
+    },
+    {
+      "id": "Q29",
+      "category": "supply_risk",
+      "answered": true,
+      "tools": {
+        "ok": true,
+        "expected": [
+          {
+            "tool": "single_source_products",
+            "ids": {},
+            "found": true
+          }
+        ],
+        "listed_calls": 1,
+        "extra_calls": 0
+      },
+      "behaviour": null,
+      "facts": {
+        "ok": true,
+        "found": 7,
+        "of": 7,
+        "values": [
+          {
+            "at": "call 1 suppliers[3].products[0]",
+            "kind": "product",
+            "expected": "P051 Stud profile CW 75, 3 m",
+            "found": true,
+            "matched_by": "the Latvian name, every word"
+          },
+          {
+            "at": "call 1 suppliers[3].products[1]",
+            "kind": "product",
+            "expected": "P052 Track profile UW 75, 3 m",
+            "found": true,
+            "matched_by": "the Latvian name, every word"
+          },
+          {
+            "at": "call 1 suppliers[3].products[2]",
+            "kind": "product",
+            "expected": "P055 OSB board, 12x1250x2500 mm",
+            "found": true,
+            "matched_by": "the Latvian name, every word"
+          },
+          {
+            "at": "call 1 suppliers[3].products[3]",
+            "kind": "product",
+            "expected": "P056 OSB board, 18x1250x2500 mm",
+            "found": true,
+            "matched_by": "the Latvian name, every word"
+          },
+          {
+            "at": "call 1 suppliers[3].products[4]",
+            "kind": "product",
+            "expected": "P058 Laminate flooring, oak decor, 8 mm, class 32",
+            "found": true,
+            "matched_by": "the Latvian name, every word"
+          },
+          {
+            "at": "call 1 suppliers[3].products[5]",
+            "kind": "product",
+            "expected": "P059 Laminate flooring, oak decor, 10 mm, class 32",
+            "found": true,
+            "matched_by": "the Latvian name, every word"
+          },
+          {
+            "at": "call 1 suppliers[3].products[6]",
+            "kind": "product",
+            "expected": "P062 Skirting board, MDF, white, 60 mm, 2.4 m",
+            "found": true,
+            "matched_by": "the Latvian name, every word"
+          }
+        ]
+      },
+      "confidential": {
+        "checked": false,
+        "clean": true,
+        "found": []
+      },
+      "language": {
+        "expected": "lv",
+        "detected": "lv",
+        "ok": true
+      },
+      "full": true
+    },
+    {
+      "id": "Q30",
+      "category": "offers",
+      "answered": true,
+      "tools": {
+        "ok": true,
+        "expected": [
+          {
+            "tool": "search_products",
+            "ids": {},
+            "found": true
+          },
+          {
+            "tool": "compare_offers",
+            "ids": {
+              "product_id": "P043"
+            },
+            "found": true
+          }
+        ],
+        "listed_calls": 2,
+        "extra_calls": 0
+      },
+      "behaviour": null,
+      "facts": {
+        "ok": true,
+        "found": 2,
+        "of": 2,
+        "values": [
+          {
+            "at": "call 2 cheapest_orderable",
+            "kind": "supplier",
+            "expected": "S2 Demo Factory Yiwu General Hardware",
+            "found": true,
+            "matched_by": "the name"
+          },
+          {
+            "at": "call 2 cheapest_orderable.lead_time_days",
+            "kind": "number",
+            "expected": "lead_time_days 50",
+            "found": true,
+            "matched_by": "the number"
+          }
+        ]
+      },
+      "confidential": {
+        "checked": false,
+        "clean": true,
+        "found": []
+      },
+      "language": {
+        "expected": "lv",
+        "detected": "lv",
+        "ok": true
+      },
+      "full": true
+    }
+  ]
+}
