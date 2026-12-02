@@ -84,8 +84,9 @@ Use these codes in every `unit` column: `gab` (piece), `m`, `m2`, `kg`, `l`,
 ## Code
 
 - Python 3.11 or newer, standard library only. No third-party packages and no
-  network access. From Step 2 on there is one exception: the `relate-db`
-  package, pinned in `requirements.txt`. A prompt names any further exception.
+  network access. The exceptions are `relate-db` from Step 2 on and `mcp`
+  from Step 3 on, both pinned in `requirements.txt`. A prompt names any
+  further exception.
 - Scripts are deterministic. Anything random uses a fixed seed, so running a
   script twice gives byte-identical output.
 - Scripts are run from the repository root.

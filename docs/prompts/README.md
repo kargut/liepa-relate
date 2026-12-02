@@ -34,5 +34,14 @@ Every prompt assumes the assistant has read `docs/project.md` and
 Step 2.1 can stop the work: if Relate does not install on the machine, nothing
 after it applies as written.
 
-Later steps (MCP tools, test questions, demo) get their own prompts when Step 2
-is finished and checked.
+## Step 3: the MCP server
+
+| Order | Prompt | Produces |
+|---|---|---|
+| 1 | `step-3-1-mcp-setup.md` | The MCP SDK installed, a smoke test, and notes on how the server reaches Relate |
+| 2 | `step-3-2-public-tools.md` | The server with the six customer tools |
+| 3 | `step-3-3-owner-tools.md` | The three owner tools, the security document and the leak test |
+| 4 | `step-3-4-tests-and-docs.md` | Unit tests, the tool reference, the connection guide and the README |
+
+Later steps (test questions, demo) get their own prompts when Step 3 is
+finished and checked.
