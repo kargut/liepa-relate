@@ -22,5 +22,17 @@ Every prompt assumes the assistant has read `docs/project.md` and
 | 3 | `step-1-3-supplier-price-lists.md` | Four suppliers, their price lists, and the mapping to products |
 | 4 | `step-1-4-validate.md` | A validation script and a data README |
 
-Later steps (loader, tools, test questions) get their own prompts when Step 1
+## Step 2: the Relate store
+
+| Order | Prompt | Produces |
+|---|---|---|
+| 1 | `step-2-1-relate-setup.md` | Relate installed, a smoke test, and notes on what it supports |
+| 2 | `step-2-2-graph-schema.md` | The exact graph schema and the mapping from CSV columns |
+| 3 | `step-2-3-loader.md` | The loader and the store file |
+| 4 | `step-2-4-verify-store.md` | The queries, a verification script, example answers and the README |
+
+Step 2.1 can stop the work: if Relate does not install on the machine, nothing
+after it applies as written.
+
+Later steps (MCP tools, test questions, demo) get their own prompts when Step 2
 is finished and checked.
