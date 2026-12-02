@@ -47,7 +47,12 @@ EXAMPLES = (
      "drops the item, the shop has no second source."),
     ("price_changes", {},
      "Every item whose price on the current list differs from its price on the list before. "
-     "The largest rise comes first and the largest cut last."),
+     "The largest rise comes first and the largest cut last. `previous_valid_from` and "
+     "`valid_from` are the dates of the two lists."),
+    ("landed_cost_assumptions", {},
+     "What `landed_cost_eur` was calculated from, for each supplier: the exchange rate of "
+     "its currency, its freight percentage and the import duty. All of them are fixed demo "
+     "values and not real or current rates."),
     ("materials_for_job", {"job_id": "J01", "size": 6},
      "Job `J01` is tiling a bathroom floor, here of 6 m². `quantity_needed` is what the job "
      "uses, and `quantity` is that rounded up to whole product units."),
@@ -72,7 +77,8 @@ EXAMPLES = (
 MONEY = ("unit_price", "previous_unit_price", "retail_price_eur", "line_cost_eur",
          "total_landed_cost_eur")
 RIGHT = MONEY + ("landed_cost_eur", "change_pct", "moq_product_units", "lead_time_days",
-                 "quantity_needed", "quantity")
+                 "quantity_needed", "quantity", "eur_per_currency_unit", "freight_pct",
+                 "duty_pct")
 
 INTRO = """\
 # Example answers
@@ -84,7 +90,7 @@ edit it by hand: run the script again.
 
 All data is invented for the demo. The suppliers are the four demo factories,
 so the purchase prices shown here are not confidential. In the real use of
-the project, the first three queries are for the shop owner only.
+the project, the first four queries are for the shop owner only.
 
 Columns are named as the queries return them. Amounts ending in `_eur` are in
 euros. `landed_cost_eur` is the cost of one product unit once it has arrived,

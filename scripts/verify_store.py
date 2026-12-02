@@ -52,7 +52,7 @@ import relate  # noqa: E402
 
 from liepa_relate import queries, schema  # noqa: E402
 from liepa_relate.costs import (  # noqa: E402
-    assumption_values, landed_cost_eur, landed_cost_factor)
+    DUTY_KEY, assumption_values, landed_cost_eur, landed_cost_factor, rate_key)
 from liepa_relate.pricelists import parse_raw_price_list  # noqa: E402
 from liepa_relate.schema import Label, Rel  # noqa: E402
 from liepa_relate.text import fold  # noqa: E402
@@ -66,6 +66,7 @@ QUERIES = {
     "compare_offers": ("product_id", "quantity"),
     "single_source_products": (),
     "price_changes": (),
+    "landed_cost_assumptions": (),
     "materials_for_job": ("job_id", "size"),
     "alternatives": ("product_id",),
     "goes_with": ("product_id",),
@@ -282,6 +283,7 @@ def expected_single_source_products(f: Files) -> list[dict]:
 
 def expected_price_changes(f: Files) -> list[dict]:
     valid_from = {row["id"]: row["valid_from"] for row in f.pricelists}
+    replaces = {row["id"]: row["replaces_id"] for row in f.pricelists}
     rows = []
     for offer, older in f.superseded():
         if not offer.is_current or offer.unit_price == older.unit_price:
@@ -297,10 +299,25 @@ def expected_price_changes(f: Files) -> list[dict]:
             "unit_price": float(offer.unit_price),
             "currency": offer.currency,
             "change_pct": half_up(change, 2),
+            "previous_valid_from": valid_from[replaces[offer.pricelist_id]],
             "valid_from": valid_from[offer.pricelist_id],
         })
     rows.sort(key=lambda row: (-row["change_pct"], row["supplier_id"], row["item_code"]))
     return rows
+
+
+def expected_landed_cost_assumptions(f: Files) -> list[dict]:
+    """The values liepa_relate.costs takes for each supplier: the rate of its
+    currency, its own freight percentage and the duty."""
+    rates = assumption_values(f.assumptions)
+    return [{
+        "supplier_id": supplier["id"],
+        "supplier_name": supplier["name"],
+        "currency": supplier["currency"],
+        "eur_per_currency_unit": float(rates[rate_key(supplier["currency"])]),
+        "freight_pct": float(Decimal(supplier["freight_pct"])),
+        "duty_pct": float(rates[DUTY_KEY]),
+    } for supplier in sorted(f.suppliers, key=lambda row: row["id"])]
 
 
 def quantity_needed(need: dict, size) -> Decimal:
@@ -398,6 +415,7 @@ EXPECTED = {
     "compare_offers": expected_compare_offers,
     "single_source_products": expected_single_source_products,
     "price_changes": expected_price_changes,
+    "landed_cost_assumptions": expected_landed_cost_assumptions,
     "materials_for_job": expected_materials_for_job,
     "alternatives": expected_alternatives,
     "goes_with": expected_goes_with,
@@ -517,6 +535,7 @@ def build_cases(f: Files) -> list[Case]:
              {"product_id": cent_product, "quantity": cent_quantity}),
         Case("single_source_products", "every product"),
         Case("price_changes", "every current offer"),
+        Case("landed_cost_assumptions", "every supplier"),
     ]
 
     sized = [job["id"] for job in f.jobs if job["size_unit"]]

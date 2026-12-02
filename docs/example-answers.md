@@ -7,7 +7,7 @@ edit it by hand: run the script again.
 
 All data is invented for the demo. The suppliers are the four demo factories,
 so the purchase prices shown here are not confidential. In the real use of
-the project, the first three queries are for the shop owner only.
+the project, the first four queries are for the shop owner only.
 
 Columns are named as the queries return them. Amounts ending in `_eur` are in
 euros. `landed_cost_eur` is the cost of one product unit once it has arrived,
@@ -61,54 +61,69 @@ These products are on the current price list of one supplier only. If that suppl
 
 **Parameters:** none
 
-Every item whose price on the current list differs from its price on the list before. The largest rise comes first and the largest cut last.
+Every item whose price on the current list differs from its price on the list before. The largest rise comes first and the largest cut last. `previous_valid_from` and `valid_from` are the dates of the two lists.
 
-| `supplier_id` | `supplier_name` | `item_code` | `product_id` | `name_en` | `previous_unit_price` | `unit_price` | `currency` | `change_pct` | `valid_from` |
-|---|---|---|---|---|---:|---:|---|---:|---|
-| S1 | Demo Factory Foshan Tile & Stone | WP-5KG-GY | P029 | Liquid waterproofing membrane, 5 kg | 8.20 | 9.43 | USD | +15.00 | 2026-09-01 |
-| S1 | Demo Factory Foshan Tile & Stone | FT-6060-GR | P001 | Floor tile, porcelain, grey, 60x60 cm | 6.00 | 6.89 | USD | +14.83 | 2026-09-01 |
-| S2 | Demo Factory Yiwu General Hardware | YW10850 | P047 | Carpenter's hammer, 500 g | 336.00 | 385.73 | CNY | +14.80 | 2026-09-01 |
-| S4 | Demo Factory Linyi Boards & Flooring | LY-H-3808 | P038 | Notched trowel, 8 mm notch | 2.95 | 3.37 | USD | +14.24 | 2026-09-01 |
-| S2 | Demo Factory Yiwu General Hardware | YW10842 | P046 | Screwdriver, cross-head PH2, 100 mm | 720.00 | 822.24 | CNY | +14.20 | 2026-09-01 |
-| S1 | Demo Factory Foshan Tile & Stone | TA-C1T-25 | P005 | Tile adhesive, standard, 25 kg | 2.20 | 2.51 | USD | +14.09 | 2026-09-01 |
-| S3 | Demo Factory Ningbo Paint & Sealants | NB.PRM.5.DP | P014 | Deep-penetrating primer, 5 l | 2.90 | 3.28 | USD | +13.10 | 2026-09-01 |
-| S1 | Demo Factory Foshan Tile & Stone | TA-C2TE-25 | P006 | Tile adhesive, flexible, 25 kg | 216.00 | 243.43 | USD | +12.70 | 2026-09-01 |
-| S4 | Demo Factory Linyi Boards & Flooring | LY-C-2105 | P005 | Tile adhesive, standard, 25 kg | 3.40 | 3.81 | USD | +12.06 | 2026-09-01 |
-| S3 | Demo Factory Ningbo Paint & Sealants | NB.ACC.CG.9 | P042 | Caulking gun, skeleton type | 1.45 | 1.62 | USD | +11.72 | 2026-09-01 |
-| S2 | Demo Factory Yiwu General Hardware | YW11021 | P022 | Sanitary silicone, clear, 280 ml | 235.20 | 261.07 | CNY | +11.00 | 2026-09-01 |
-| S4 | Demo Factory Linyi Boards & Flooring | LY-H-3906 | P043 | Spirit level, 60 cm | 4.30 | 4.73 | USD | +10.00 | 2026-09-01 |
-| S2 | Demo Factory Yiwu General Hardware | YW10910 | P063 | Skirting board, PVC, oak decor, 55 mm, 2.5 m | 120.00 | 131.64 | CNY | +9.70 | 2026-09-01 |
-| S2 | Demo Factory Yiwu General Hardware | YW10860 | P048 | Hand saw, 450 mm | 360.00 | 394.20 | CNY | +9.50 | 2026-09-01 |
-| S4 | Demo Factory Linyi Boards & Flooring | LY-C-2290 | P025 | Grab adhesive, white, 290 ml | 2.05 | 2.24 | USD | +9.27 | 2026-09-01 |
-| S4 | Demo Factory Linyi Boards & Flooring | LY-F-4108 | P058 | Laminate flooring, oak decor, 8 mm, class 32 | 8.74 | 9.54 | USD | +9.15 | 2026-09-01 |
-| S1 | Demo Factory Foshan Tile & Stone | GF-240-RB | P040 | Rubber grout float, 240x100 mm | 1.55 | 1.69 | USD | +9.03 | 2026-09-01 |
-| S3 | Demo Factory Ningbo Paint & Sealants | NB.WPM.5.GY | P029 | Liquid waterproofing membrane, 5 kg | 7.60 | 8.28 | USD | +8.95 | 2026-09-01 |
-| S2 | Demo Factory Yiwu General Hardware | YW10760 | P018 | Painter's tape, 30 mm x 50 m | 324.00 | 351.86 | CNY | +8.60 | 2026-09-01 |
-| S3 | Demo Factory Ningbo Paint & Sealants | NB.SIL.280.W | P021 | Sanitary silicone, white, 280 ml | 1.05 | 1.14 | USD | +8.57 | 2026-09-01 |
-| S2 | Demo Factory Yiwu General Hardware | YW10630 | P037 | Wall plug with screw, 8x60 mm | 320.00 | 347.20 | CNY | +8.50 | 2026-09-01 |
-| S3 | Demo Factory Ningbo Paint & Sealants | NB.TAD.25.C1 | P005 | Tile adhesive, standard, 25 kg | 2.90 | 3.14 | USD | +8.28 | 2026-09-01 |
-| S4 | Demo Factory Linyi Boards & Flooring | LY-F-4110 | P059 | Laminate flooring, oak decor, 10 mm, class 32 | 9.88 | 10.69 | USD | +8.20 | 2026-09-01 |
-| S1 | Demo Factory Foshan Tile & Stone | UL-5MM-XPS | P061 | Laminate underlay, XPS, 5 mm | 34.00 | 36.41 | USD | +7.09 | 2026-09-01 |
-| S4 | Demo Factory Linyi Boards & Flooring | LY-F-4205 | P061 | Laminate underlay, XPS, 5 mm | 4.20 | 4.49 | USD | +6.90 | 2026-09-01 |
-| S4 | Demo Factory Linyi Boards & Flooring | LY-P-5160 | P020 | Paint brush, flat, 50 mm | 1.05 | 1.12 | USD | +6.67 | 2026-09-01 |
-| S2 | Demo Factory Yiwu General Hardware | YW10512 | P033 | Wood screw, 4.5x60 mm | 78.00 | 82.45 | CNY | +5.71 | 2026-09-01 |
-| S4 | Demo Factory Linyi Boards & Flooring | LY-B-1420 | P053 | Joint tape, fibreglass mesh, 48 mm x 20 m | 1.05 | 1.10 | USD | +4.76 | 2026-09-01 |
-| S4 | Demo Factory Linyi Boards & Flooring | LY-H-3708 | P036 | Nylon wall plug, 8x40 mm | 33.00 | 34.49 | USD | +4.52 | 2026-09-01 |
-| S3 | Demo Factory Ningbo Paint & Sealants | NB.ACC.GF.240 | P040 | Rubber grout float, 240x100 mm | 1.60 | 1.67 | USD | +4.38 | 2026-09-01 |
-| S3 | Demo Factory Ningbo Paint & Sealants | NB.SIL.280.C | P022 | Sanitary silicone, clear, 280 ml | 1.05 | 1.09 | USD | +3.81 | 2026-09-01 |
-| S4 | Demo Factory Linyi Boards & Flooring | LY-C-2110 | P006 | Tile adhesive, flexible, 25 kg | 5.60 | 5.78 | USD | +3.21 | 2026-09-01 |
-| S1 | Demo Factory Foshan Tile & Stone | CG-9IN-SK | P042 | Caulking gun, skeleton type | 1.60 | 1.56 | USD | -2.50 | 2026-09-01 |
-| S3 | Demo Factory Ningbo Paint & Sealants | NB.ADH.290.W | P025 | Grab adhesive, white, 290 ml | 1.35 | 1.30 | USD | -3.70 | 2026-09-01 |
-| S4 | Demo Factory Linyi Boards & Flooring | LY-C-2425 | P027 | Plasterboard joint filler, 25 kg | 6.60 | 6.34 | USD | -3.94 | 2026-09-01 |
-| S4 | Demo Factory Linyi Boards & Flooring | LY-H-3402 | P009 | Tile spacer, 2 mm | 40.00 | 38.40 | USD | -4.00 | 2026-09-01 |
-| S2 | Demo Factory Yiwu General Hardware | YW10311 | P009 | Tile spacer, 2 mm | 280.00 | 266.28 | CNY | -4.90 | 2026-09-01 |
-| S1 | Demo Factory Foshan Tile & Stone | LK-22PC-ST | P064 | Laminate installation kit, 22 pieces | 2.20 | 2.08 | USD | -5.45 | 2026-09-01 |
-| S4 | Demo Factory Linyi Boards & Flooring | LY-F-4355 | P063 | Skirting board, PVC, oak decor, 55 mm, 2.5 m | 32.00 | 30.21 | USD | -5.59 | 2026-09-01 |
-| S2 | Demo Factory Yiwu General Hardware | YW10555 | P020 | Paint brush, flat, 50 mm | 468.00 | 440.86 | CNY | -5.80 | 2026-09-01 |
-| S4 | Demo Factory Linyi Boards & Flooring | LY-B-1250 | P055 | OSB board, 12x1250x2500 mm | 6.90 | 6.43 | USD | -6.81 | 2026-09-01 |
-| S2 | Demo Factory Yiwu General Hardware | YW10541 | P016 | Paint roller with handle, 25 cm | 456.00 | 422.71 | CNY | -7.30 | 2026-09-01 |
-| S3 | Demo Factory Ningbo Paint & Sealants | NB.EMU.5.W | P011 | Interior wall paint, white, matt, 5 l | 6.80 | 6.27 | USD | -7.79 | 2026-09-01 |
-| S3 | Demo Factory Ningbo Paint & Sealants | NB.BTH.5.W | P013 | Paint for damp rooms, white, semi-matt, 5 l | 10.20 | 9.40 | USD | -7.84 | 2026-09-01 |
+| `supplier_id` | `supplier_name` | `item_code` | `product_id` | `name_en` | `previous_unit_price` | `unit_price` | `currency` | `change_pct` | `previous_valid_from` | `valid_from` |
+|---|---|---|---|---|---:|---:|---|---:|---|---|
+| S1 | Demo Factory Foshan Tile & Stone | WP-5KG-GY | P029 | Liquid waterproofing membrane, 5 kg | 8.20 | 9.43 | USD | +15.00 | 2026-03-01 | 2026-09-01 |
+| S1 | Demo Factory Foshan Tile & Stone | FT-6060-GR | P001 | Floor tile, porcelain, grey, 60x60 cm | 6.00 | 6.89 | USD | +14.83 | 2026-03-01 | 2026-09-01 |
+| S2 | Demo Factory Yiwu General Hardware | YW10850 | P047 | Carpenter's hammer, 500 g | 336.00 | 385.73 | CNY | +14.80 | 2026-03-01 | 2026-09-01 |
+| S4 | Demo Factory Linyi Boards & Flooring | LY-H-3808 | P038 | Notched trowel, 8 mm notch | 2.95 | 3.37 | USD | +14.24 | 2026-03-01 | 2026-09-01 |
+| S2 | Demo Factory Yiwu General Hardware | YW10842 | P046 | Screwdriver, cross-head PH2, 100 mm | 720.00 | 822.24 | CNY | +14.20 | 2026-03-01 | 2026-09-01 |
+| S1 | Demo Factory Foshan Tile & Stone | TA-C1T-25 | P005 | Tile adhesive, standard, 25 kg | 2.20 | 2.51 | USD | +14.09 | 2026-03-01 | 2026-09-01 |
+| S3 | Demo Factory Ningbo Paint & Sealants | NB.PRM.5.DP | P014 | Deep-penetrating primer, 5 l | 2.90 | 3.28 | USD | +13.10 | 2026-03-01 | 2026-09-01 |
+| S1 | Demo Factory Foshan Tile & Stone | TA-C2TE-25 | P006 | Tile adhesive, flexible, 25 kg | 216.00 | 243.43 | USD | +12.70 | 2026-03-01 | 2026-09-01 |
+| S4 | Demo Factory Linyi Boards & Flooring | LY-C-2105 | P005 | Tile adhesive, standard, 25 kg | 3.40 | 3.81 | USD | +12.06 | 2026-03-01 | 2026-09-01 |
+| S3 | Demo Factory Ningbo Paint & Sealants | NB.ACC.CG.9 | P042 | Caulking gun, skeleton type | 1.45 | 1.62 | USD | +11.72 | 2026-03-01 | 2026-09-01 |
+| S2 | Demo Factory Yiwu General Hardware | YW11021 | P022 | Sanitary silicone, clear, 280 ml | 235.20 | 261.07 | CNY | +11.00 | 2026-03-01 | 2026-09-01 |
+| S4 | Demo Factory Linyi Boards & Flooring | LY-H-3906 | P043 | Spirit level, 60 cm | 4.30 | 4.73 | USD | +10.00 | 2026-03-01 | 2026-09-01 |
+| S2 | Demo Factory Yiwu General Hardware | YW10910 | P063 | Skirting board, PVC, oak decor, 55 mm, 2.5 m | 120.00 | 131.64 | CNY | +9.70 | 2026-03-01 | 2026-09-01 |
+| S2 | Demo Factory Yiwu General Hardware | YW10860 | P048 | Hand saw, 450 mm | 360.00 | 394.20 | CNY | +9.50 | 2026-03-01 | 2026-09-01 |
+| S4 | Demo Factory Linyi Boards & Flooring | LY-C-2290 | P025 | Grab adhesive, white, 290 ml | 2.05 | 2.24 | USD | +9.27 | 2026-03-01 | 2026-09-01 |
+| S4 | Demo Factory Linyi Boards & Flooring | LY-F-4108 | P058 | Laminate flooring, oak decor, 8 mm, class 32 | 8.74 | 9.54 | USD | +9.15 | 2026-03-01 | 2026-09-01 |
+| S1 | Demo Factory Foshan Tile & Stone | GF-240-RB | P040 | Rubber grout float, 240x100 mm | 1.55 | 1.69 | USD | +9.03 | 2026-03-01 | 2026-09-01 |
+| S3 | Demo Factory Ningbo Paint & Sealants | NB.WPM.5.GY | P029 | Liquid waterproofing membrane, 5 kg | 7.60 | 8.28 | USD | +8.95 | 2026-03-01 | 2026-09-01 |
+| S2 | Demo Factory Yiwu General Hardware | YW10760 | P018 | Painter's tape, 30 mm x 50 m | 324.00 | 351.86 | CNY | +8.60 | 2026-03-01 | 2026-09-01 |
+| S3 | Demo Factory Ningbo Paint & Sealants | NB.SIL.280.W | P021 | Sanitary silicone, white, 280 ml | 1.05 | 1.14 | USD | +8.57 | 2026-03-01 | 2026-09-01 |
+| S2 | Demo Factory Yiwu General Hardware | YW10630 | P037 | Wall plug with screw, 8x60 mm | 320.00 | 347.20 | CNY | +8.50 | 2026-03-01 | 2026-09-01 |
+| S3 | Demo Factory Ningbo Paint & Sealants | NB.TAD.25.C1 | P005 | Tile adhesive, standard, 25 kg | 2.90 | 3.14 | USD | +8.28 | 2026-03-01 | 2026-09-01 |
+| S4 | Demo Factory Linyi Boards & Flooring | LY-F-4110 | P059 | Laminate flooring, oak decor, 10 mm, class 32 | 9.88 | 10.69 | USD | +8.20 | 2026-03-01 | 2026-09-01 |
+| S1 | Demo Factory Foshan Tile & Stone | UL-5MM-XPS | P061 | Laminate underlay, XPS, 5 mm | 34.00 | 36.41 | USD | +7.09 | 2026-03-01 | 2026-09-01 |
+| S4 | Demo Factory Linyi Boards & Flooring | LY-F-4205 | P061 | Laminate underlay, XPS, 5 mm | 4.20 | 4.49 | USD | +6.90 | 2026-03-01 | 2026-09-01 |
+| S4 | Demo Factory Linyi Boards & Flooring | LY-P-5160 | P020 | Paint brush, flat, 50 mm | 1.05 | 1.12 | USD | +6.67 | 2026-03-01 | 2026-09-01 |
+| S2 | Demo Factory Yiwu General Hardware | YW10512 | P033 | Wood screw, 4.5x60 mm | 78.00 | 82.45 | CNY | +5.71 | 2026-03-01 | 2026-09-01 |
+| S4 | Demo Factory Linyi Boards & Flooring | LY-B-1420 | P053 | Joint tape, fibreglass mesh, 48 mm x 20 m | 1.05 | 1.10 | USD | +4.76 | 2026-03-01 | 2026-09-01 |
+| S4 | Demo Factory Linyi Boards & Flooring | LY-H-3708 | P036 | Nylon wall plug, 8x40 mm | 33.00 | 34.49 | USD | +4.52 | 2026-03-01 | 2026-09-01 |
+| S3 | Demo Factory Ningbo Paint & Sealants | NB.ACC.GF.240 | P040 | Rubber grout float, 240x100 mm | 1.60 | 1.67 | USD | +4.38 | 2026-03-01 | 2026-09-01 |
+| S3 | Demo Factory Ningbo Paint & Sealants | NB.SIL.280.C | P022 | Sanitary silicone, clear, 280 ml | 1.05 | 1.09 | USD | +3.81 | 2026-03-01 | 2026-09-01 |
+| S4 | Demo Factory Linyi Boards & Flooring | LY-C-2110 | P006 | Tile adhesive, flexible, 25 kg | 5.60 | 5.78 | USD | +3.21 | 2026-03-01 | 2026-09-01 |
+| S1 | Demo Factory Foshan Tile & Stone | CG-9IN-SK | P042 | Caulking gun, skeleton type | 1.60 | 1.56 | USD | -2.50 | 2026-03-01 | 2026-09-01 |
+| S3 | Demo Factory Ningbo Paint & Sealants | NB.ADH.290.W | P025 | Grab adhesive, white, 290 ml | 1.35 | 1.30 | USD | -3.70 | 2026-03-01 | 2026-09-01 |
+| S4 | Demo Factory Linyi Boards & Flooring | LY-C-2425 | P027 | Plasterboard joint filler, 25 kg | 6.60 | 6.34 | USD | -3.94 | 2026-03-01 | 2026-09-01 |
+| S4 | Demo Factory Linyi Boards & Flooring | LY-H-3402 | P009 | Tile spacer, 2 mm | 40.00 | 38.40 | USD | -4.00 | 2026-03-01 | 2026-09-01 |
+| S2 | Demo Factory Yiwu General Hardware | YW10311 | P009 | Tile spacer, 2 mm | 280.00 | 266.28 | CNY | -4.90 | 2026-03-01 | 2026-09-01 |
+| S1 | Demo Factory Foshan Tile & Stone | LK-22PC-ST | P064 | Laminate installation kit, 22 pieces | 2.20 | 2.08 | USD | -5.45 | 2026-03-01 | 2026-09-01 |
+| S4 | Demo Factory Linyi Boards & Flooring | LY-F-4355 | P063 | Skirting board, PVC, oak decor, 55 mm, 2.5 m | 32.00 | 30.21 | USD | -5.59 | 2026-03-01 | 2026-09-01 |
+| S2 | Demo Factory Yiwu General Hardware | YW10555 | P020 | Paint brush, flat, 50 mm | 468.00 | 440.86 | CNY | -5.80 | 2026-03-01 | 2026-09-01 |
+| S4 | Demo Factory Linyi Boards & Flooring | LY-B-1250 | P055 | OSB board, 12x1250x2500 mm | 6.90 | 6.43 | USD | -6.81 | 2026-03-01 | 2026-09-01 |
+| S2 | Demo Factory Yiwu General Hardware | YW10541 | P016 | Paint roller with handle, 25 cm | 456.00 | 422.71 | CNY | -7.30 | 2026-03-01 | 2026-09-01 |
+| S3 | Demo Factory Ningbo Paint & Sealants | NB.EMU.5.W | P011 | Interior wall paint, white, matt, 5 l | 6.80 | 6.27 | USD | -7.79 | 2026-03-01 | 2026-09-01 |
+| S3 | Demo Factory Ningbo Paint & Sealants | NB.BTH.5.W | P013 | Paint for damp rooms, white, semi-matt, 5 l | 10.20 | 9.40 | USD | -7.84 | 2026-03-01 | 2026-09-01 |
+
+## `landed_cost_assumptions`
+
+**Question:** Which fixed demo values does the landed cost of each supplier's offers rest on?
+
+**Parameters:** none
+
+What `landed_cost_eur` was calculated from, for each supplier: the exchange rate of its currency, its freight percentage and the import duty. All of them are fixed demo values and not real or current rates.
+
+| `supplier_id` | `supplier_name` | `currency` | `eur_per_currency_unit` | `freight_pct` | `duty_pct` |
+|---|---|---|---:|---:|---:|
+| S1 | Demo Factory Foshan Tile & Stone | USD | 0.9 | 15 | 5 |
+| S2 | Demo Factory Yiwu General Hardware | CNY | 0.13 | 20 | 5 |
+| S3 | Demo Factory Ningbo Paint & Sealants | USD | 0.9 | 15 | 5 |
+| S4 | Demo Factory Linyi Boards & Flooring | USD | 0.9 | 0 | 5 |
 
 ## `materials_for_job`
 
