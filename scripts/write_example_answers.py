@@ -61,6 +61,12 @@ EXAMPLES = (
      f"to `{fold(SEARCH_TYPED)}`. Products with a word that begins with it come first, with "
      "`starts_word` `yes`. After them come the products that have it inside a compound such "
      "as *kokskrūve* (wood screw), which a full-text search alone does not find."),
+    ("get_product", {"product_id": "P009"},
+     "Product `P009` is a tile spacer, sold by the pack. `category_path` lists its "
+     "categories from the top-level category down to its own."),
+    ("list_jobs", {},
+     "The jobs that `materials_for_job` can work out. `size_unit` is empty for a job that "
+     "needs the same materials every time."),
 )
 
 MONEY = ("unit_price", "previous_unit_price", "retail_price_eur", "line_cost_eur",
@@ -93,6 +99,9 @@ def shown(column: str, value) -> str:
         return ""
     if isinstance(value, bool):
         return "yes" if value else "no"
+    if column == "category_path":
+        return " > ".join(f"{category['category_id']} {category['name_en']}"
+                          for category in value)
     if column == "change_pct":
         return f"{value:+.2f}"
     if column == "landed_cost_eur":

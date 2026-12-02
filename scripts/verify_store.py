@@ -70,8 +70,11 @@ QUERIES = {
     "alternatives": ("product_id",),
     "goes_with": ("product_id",),
     "search_products": ("text", "limit"),
+    "get_product": ("product_id",),
+    "list_jobs": (),
 }
-CUSTOMER_QUERIES = ("materials_for_job", "alternatives", "goes_with", "search_products")
+CUSTOMER_QUERIES = ("materials_for_job", "alternatives", "goes_with", "search_products",
+                    "get_product", "list_jobs")
 
 # What is typed into the search, and the largest number of products wanted.
 # The text is folded before it reaches the query.
@@ -364,6 +367,33 @@ def expected_search_products(f: Files, text: str, limit: int) -> list[dict]:
     return rows[:limit]
 
 
+def expected_get_product(f: Files, product_id: str) -> list[dict]:
+    """One row, or none for an unknown id. The category path is walked from
+    the product's own category up to the one without a parent, and returned
+    from the top down."""
+    product = f.product.get(product_id)
+    if product is None:
+        return []
+    category = {row["id"]: row for row in f.categories}
+    path = []
+    at = product["category_id"]
+    while at:
+        path.append({"category_id": at, "name_lv": category[at]["name_lv"],
+                     "name_en": category[at]["name_en"]})
+        at = category[at]["parent_id"]
+    return [{**product_columns(product), "category_path": path[::-1]}]
+
+
+def expected_list_jobs(f: Files) -> list[dict]:
+    return [{
+        "job_id": job["id"],
+        "name_lv": job["name_lv"],
+        "name_en": job["name_en"],
+        "size_unit": job["size_unit"] or None,
+        "description_en": job["description_en"],
+    } for job in sorted(f.jobs, key=lambda row: row["id"])]
+
+
 EXPECTED = {
     "compare_offers": expected_compare_offers,
     "single_source_products": expected_single_source_products,
@@ -372,6 +402,8 @@ EXPECTED = {
     "alternatives": expected_alternatives,
     "goes_with": expected_goes_with,
     "search_products": expected_search_products,
+    "get_product": expected_get_product,
+    "list_jobs": expected_list_jobs,
 }
 
 
@@ -532,6 +564,18 @@ def build_cases(f: Files) -> list[Case]:
     cases += [Case("search_products", f"typed as {typed!r}",
                    {"text": fold(typed), "limit": limit})
               for typed, limit in SEARCHES]
+
+    packed = first((p["id"] for p in f.products if p["pack_size"] and p["id"] not in used),
+                   "product with a pack size")
+    unknown_product = first((f"P{n:03d}" for n in range(999, 0, -1)
+                             if f"P{n:03d}" not in f.product), "unused product id")
+    cases += [Case("get_product", what, {"product_id": product_id})
+              for what, product_id in kinds]
+    cases += [
+        Case("get_product", "a product sold by the pack", {"product_id": packed}),
+        Case("get_product", "a product that does not exist", {"product_id": unknown_product}),
+        Case("list_jobs", "every job"),
+    ]
     return cases
 
 
@@ -807,7 +851,8 @@ def check_query_files(c: Context):
         if name not in found:
             problems.append(f"queries/{name}.cypher is missing")
         elif name not in QUERIES:
-            problems.append(f"queries/{name}.cypher is not one of the seven queries")
+            problems.append(f"queries/{name}.cypher is not one of the "
+                            f"{len(QUERIES)} queries")
         else:
             try:
                 query = queries.load(name)
@@ -851,6 +896,48 @@ def check_customer_queries(c: Context):
         problems += [f"{name} names {word}" for word in confidential
                      if re.search(rf"[:|]\s*{word}\b", cypher)]
     return problems
+
+
+class NeverReached:
+    """In place of a connection, for a query that must be refused before it
+    is sent. It keeps what was sent to it all the same."""
+
+    def __init__(self) -> None:
+        self.sent: list[str] = []
+
+    def execute(self, text, parameters):
+        self.sent.append(text)
+        raise CannotCheck("the query was sent to the connection")
+
+
+def check_sides_enforced(c: Context):
+    """Each query file says which side it is, and a caller that may run
+    customer queries only gets no owner query as far as the connection."""
+    problems = []
+    for name in sorted(QUERIES):
+        expected = queries.CUSTOMER if name in CUSTOMER_QUERIES else queries.OWNER
+        try:
+            found = queries.side(name)
+        except queries.QueryError as error:
+            problems.append(str(error))
+            continue
+        if found != expected:
+            problems.append(f"{name} says it is a {found} query, expected {expected}")
+            continue
+        parameters = dict.fromkeys(QUERIES[name], 1)
+        connection = NeverReached()
+        try:
+            queries.run(connection, name, parameters, sides=(queries.CUSTOMER,))
+            outcome = "ran"
+        except queries.SideError:
+            outcome = "refused"
+        except CannotCheck:
+            outcome = "sent"
+        wanted = "sent" if expected == queries.CUSTOMER else "refused"
+        if outcome != wanted or (wanted == "refused" and connection.sent):
+            problems.append(f"{name}, run as a customer: {outcome}, expected {wanted}")
+    owner = len(QUERIES) - len(CUSTOMER_QUERIES)
+    return problems, f"{len(CUSTOMER_QUERIES)} customer queries, {owner} owner queries"
 
 
 def answer_check(case: Case):
@@ -976,12 +1063,15 @@ def answer_checks(c: Context) -> list:
     """The checks of the Answers section. The parameter sets come from the
     files, so the list is built when the files are read."""
     checks = [
-        ("queries/ holds the seven queries, each with its question and parameters",
-         check_query_files),
+        (f"queries/ holds the {len(QUERIES)} queries, each with its question and "
+         "parameters", check_query_files),
         ("liepa_relate.queries refuses missing, extra and unknown names",
          check_parameters_enforced),
-        ("The four customer queries never name Supplier, PriceList, Offer or their "
-         "relationships", check_customer_queries),
+        ("Each query says whether it is a customer or an owner query, and a run for "
+         "customers only refuses every owner query before it reaches Relate",
+         check_sides_enforced),
+        (f"The {len(CUSTOMER_QUERIES)} customer queries never name Supplier, PriceList, "
+         "Offer or their relationships", check_customer_queries),
     ]
     try:
         c.cases = build_cases(c.files)

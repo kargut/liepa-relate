@@ -174,3 +174,32 @@ A customer types `skrūv`, the stem of *skrūve* (screw). The caller folds it to
 | P046 | Skrūvgriezis, krustveida PH2, 100 mm | Screwdriver, cross-head PH2, 100 mm | gab |  | 3.90 | yes | yes |
 | P032 | Kokskrūve, 4,5x40 mm | Wood screw, 4.5x40 mm | iepak | 100 gab | 3.90 | yes | no |
 | P033 | Kokskrūve, 4,5x60 mm | Wood screw, 4.5x60 mm | iepak | 100 gab | 5.50 | yes | no |
+
+## `get_product`
+
+**Question:** What is this product: its names, unit, pack size, retail price, stock status and category?
+
+**Parameters:** `product_id` = `P009`
+
+Product `P009` is a tile spacer, sold by the pack. `category_path` lists its categories from the top-level category down to its own.
+
+| `product_id` | `name_lv` | `name_en` | `unit` | `pack_size` | `retail_price_eur` | `in_stock` | `category_path` |
+|---|---|---|---|---|---:|---|---|
+| P009 | Flīžu krustiņš, 2 mm | Tile spacer, 2 mm | iepak | 200 gab | 1.90 | yes | C01 Tiles and tiling > C03 Tiling materials |
+
+## `list_jobs`
+
+**Question:** Which jobs does the shop have a materials list for?
+
+**Parameters:** none
+
+The jobs that `materials_for_job` can work out. `size_unit` is empty for a job that needs the same materials every time.
+
+| `job_id` | `name_lv` | `name_en` | `size_unit` | `description_en` |
+|---|---|---|---|---|
+| J01 | Vannasistabas grīdas flīzēšana | Tile a bathroom floor | m2 | Lay porcelain floor tiles on a primed and waterproofed bathroom floor. Size is the floor area. |
+| J02 | Istabas sienu krāsošana | Paint the walls of a room | m2 | Fill small holes, prime the walls and paint them white in two coats. Size is the wall area to be painted. |
+| J03 | Lamināta grīdas ieklāšana | Lay a laminate floor | m2 | Lay a floating laminate floor on underlay and finish it with skirting boards. Size is the floor area. |
+| J04 | Ģipškartona starpsienas izbūve | Build a plasterboard partition wall | m2 | Build a partition up to 2.6 m high on 75 mm metal profiles, with one layer of plasterboard on each face and mineral wool inside. Size is the area of one face of the wall. |
+| J05 | Vannas šuves atjaunošana ar silikonu | Reseal a bathtub with silicone |  | Cut out the old sealant around a bathtub and apply a new bead of sanitary silicone. |
+| J06 | Sienas plaukta piestiprināšana | Hang a wall shelf |  | Fix one wall shelf to a solid wall with plugs and screws. |

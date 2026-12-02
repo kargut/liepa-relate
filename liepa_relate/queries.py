@@ -5,17 +5,29 @@
     rows = queries.run(conn, "compare_offers", {"product_id": "P001", "quantity": 500})
 
 Each file in queries/ answers one question. It starts with a comment that
-gives the question and the parameters:
+gives the question, the parameters and the side of the graph it reads:
 
     // Question: What can replace this product, and is each alternative in stock?
     //
     // Parameters:
     //   $product_id  the product, such as P002
+    //
+    // Customer query: it reads the public side only.
 
 A query without parameters says `// Parameters: none`. The comment and the
 query below it must name the same parameters, and run() takes exactly those.
 Relate itself reports a missing parameter but ignores an extra one, so a
 misspelt name would otherwise pass unnoticed.
+
+A query is a customer query or an owner query, and its comment has one line
+that starts with `Customer query:` or `Owner query:`. An owner query reads
+purchase data: suppliers, price lists and offers. A caller that serves
+customers passes `sides=(queries.CUSTOMER,)` to run(), and an owner query is
+then refused before it reaches Relate:
+
+    queries.side("compare_offers")                       # "owner"
+    queries.run(conn, "compare_offers", {...}, sides=(queries.CUSTOMER,))
+                                                         # raises SideError
 
 The module does not import relate. It works on any connection that has
 `execute(cypher, parameters)`, and never changes the store.
@@ -39,6 +51,11 @@ QUESTION = "Question:"
 PARAMETERS = "Parameters:"
 NO_PARAMETERS = "none"
 
+# The two sides, and the start of the comment line that gives a query's side.
+CUSTOMER = "customer"
+OWNER = "owner"
+SIDE_TITLES = {"Customer query:": CUSTOMER, "Owner query:": OWNER}
+
 # A parameter as the comment lists it, and as the query uses it. In the query
 # a $ inside a comment, a string or a quoted name does not start a parameter,
 # so TOKEN matches those first and steps over them.
@@ -58,11 +75,18 @@ class QueryError(ValueError):
     with other parameters than it takes."""
 
 
+class SideError(Exception):
+    """A query was run by a caller that may not run queries of its side. It
+    is not a QueryError, so code that expects a wrong name or a wrong
+    parameter does not take it for one of those."""
+
+
 @dataclass(frozen=True)
 class Query:
     name: str                      # the file name without .cypher
     question: str                  # in plain English, from the comment
     parameters: tuple[str, ...]    # in the order of the comment
+    side: str                      # CUSTOMER or OWNER, from the comment
     text: str                      # the whole file, as it is sent to Relate
 
 
@@ -112,26 +136,48 @@ def load(name: str) -> Query:
     else:
         parameters = tuple(dict.fromkeys(PARAMETER.findall(" ".join(listed))))
 
+    sides = [side for line in header for title, side in SIDE_TITLES.items()
+             if line.startswith(title)]
+    if len(sides) != 1:
+        raise QueryError(
+            f"queries/{name}{SUFFIX}: the comment at the top must have one line that "
+            f"starts with {' or '.join(repr(title) for title in SIDE_TITLES)}, "
+            f"and it has {len(sides)}")
+
     used = {found.group("parameter") for found in TOKEN.finditer(text)
             if found.group("parameter")}
     if used != set(parameters):
         raise QueryError(
             f"queries/{name}{SUFFIX}: the comment lists the parameters "
             f"{_listed(parameters)}, the query uses {_listed(sorted(used))}")
-    return Query(name=name, question=question, parameters=parameters, text=text)
+    return Query(name=name, question=question, parameters=parameters, side=sides[0],
+                 text=text)
+
+
+def side(name: str) -> str:
+    """The side of a query: CUSTOMER or OWNER."""
+    return load(name).side
 
 
 def _listed(parameters) -> str:
     return ", ".join(parameters) if parameters else "none"
 
 
-def run(conn, name: str, parameters: dict | None = None) -> list[dict]:
+def run(conn, name: str, parameters: dict | None = None, *,
+        sides: tuple[str, ...] | None = None) -> list[dict]:
     """Run one query on a connection and return its rows as plain dicts.
 
     The parameters must be exactly those the query takes: none missing and
     none extra. The columns of a row keep the order of the query's RETURN.
+
+    `sides` names the sides the caller may read, such as (CUSTOMER,). A query
+    of another side raises SideError, and nothing is sent to Relate. Without
+    `sides`, every query may be run.
     """
     query = load(name)
+    if sides is not None and query.side not in sides:
+        raise SideError(f"{name} is an {query.side} query and was not run: this caller "
+                        f"may run {' and '.join(sides) or 'no'} queries only")
     parameters = dict(parameters or {})
     missing = [key for key in query.parameters if key not in parameters]
     extra = sorted(set(parameters) - set(query.parameters))
