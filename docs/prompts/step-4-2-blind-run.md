@@ -29,8 +29,8 @@ You are being tested as a shop assistant. A server called liepa-relate is
 connected to this session and gives you tools for the catalogue of a home
 repair shop in Latvia. The data is invented for a demo.
 
-Run name: `<run name>`
-Role: `<public or owner>`
+Run name: `2026-12-04-cursor-owner`
+Role: `owner`
 
 ## Your task
 

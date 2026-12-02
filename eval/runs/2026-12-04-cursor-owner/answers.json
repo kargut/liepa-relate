@@ -1,0 +1,72 @@
+[
+  {
+    "id": "Q22",
+    "answer": "Use Demo Factory Linyi Boards & Flooring (S4, item LY-C-2110). For 200 bags of Tile adhesive, flexible, 25 kg (P006) the landed cost is 5.46 EUR per bag, 1,092.42 EUR in total, without VAT. Their minimum order is exactly 200 bags and the lead time is 35 days.\n\nThe other two offers:\n- Demo Factory Ningbo Paint & Sealants (S3) is cheaper per bag (4.56 EUR landed), but its minimum order is 500 bags, so 200 cannot be ordered there.\n- Demo Factory Foshan Tile & Stone (S1) can be ordered: 5.51 EUR per bag, 1,102.28 EUR in total, lead time 30 days. That is about 10 EUR more than Linyi for 5 days less waiting.\n\nThe landed costs rest on fixed demo values for exchange rate, freight and duty, not on real current rates.",
+    "tools_called": [
+      {"tool": "search_products", "arguments": {"text": "flexible adhesive"}},
+      {"tool": "compare_offers", "arguments": {"product_id": "P006", "quantity": 200}}
+    ]
+  },
+  {
+    "id": "Q23",
+    "answer": "15 products have only one supplier on the current price lists:\n\nDemo Factory Foshan Tile & Stone (S1), 2 products:\n- P002 Floor tile, porcelain, beige, 60x60 cm\n- P003 Floor tile, porcelain, grey, 30x30 cm\n\nDemo Factory Yiwu General Hardware (S2), 3 products:\n- P034 Wire nail, 3x70 mm\n- P037 Wall plug with screw, 8x60 mm\n- P046 Screwdriver, cross-head PH2, 100 mm\n\nDemo Factory Ningbo Paint & Sealants (S3), 3 products:\n- P012 Interior wall paint, white, matt, 10 l\n- P013 Paint for damp rooms, white, semi-matt, 5 l\n- P028 Finishing filler, ready-mixed, 5 kg\n\nDemo Factory Linyi Boards & Flooring (S4), 7 products:\n- P051 Stud profile CW 75, 3 m\n- P052 Track profile UW 75, 3 m\n- P055 OSB board, 12x1250x2500 mm\n- P056 OSB board, 18x1250x2500 mm\n- P058 Laminate flooring, oak decor, 8 mm, class 32\n- P059 Laminate flooring, oak decor, 10 mm, class 32\n- P062 Skirting board, MDF, white, 60 mm, 2.4 m\n\nLinyi is the biggest exposure, with 7 of the 15.",
+    "tools_called": [
+      {"tool": "single_source_products", "arguments": {}}
+    ]
+  },
+  {
+    "id": "Q24",
+    "answer": "Hidroizolācijas mastika, 5 kg (P029) jaunajos cenrāžos ir sadārdzinājusies pie abiem piegādātājiem, kuriem cena mainījusies:\n\n- Demo Factory Foshan Tile & Stone (S1): +15 %, no 8,20 uz 9,43 USD\n- Demo Factory Ningbo Paint & Sealants (S3): +8,95 %, no 7,60 uz 8,28 USD\n\nJaunie cenrāži ir spēkā no 2026-09-01, iepriekšējie bija spēkā no 2026-03-01. Tās ir piegādātāju cenas par vienu vienību viņu valūtā, nevis pašizmaksa eiro ar piegādi.",
+    "tools_called": [
+      {"tool": "search_products", "arguments": {"text": "hidroizolācij mastik"}},
+      {"tool": "price_changes", "arguments": {}}
+    ]
+  },
+  {
+    "id": "Q25",
+    "answer": "Izdevīgāk pasūtīt pie Demo Factory Foshan Tile & Stone (S1, artikuls FT-6060-GR). 500 m² pelēko 60x60 cm grīdas flīžu (P001) pašizmaksa ar piegādi ir 7,49 EUR/m², kopā 3 743,85 EUR bez PVN. Minimālais pasūtījums ir tieši 500 m², piegādes laiks 30 dienas.\n\nOtrs piedāvājums: Demo Factory Linyi Boards & Flooring (S4) – 8,40 EUR/m², kopā 4 200,00 EUR, piegādes laiks 35 dienas. Tas ir par 456,15 EUR dārgāk.\n\nPašizmaksa aprēķināta ar fiksētām demo vērtībām valūtas kursam, transportam un muitai, nevis ar reāliem šodienas kursiem.",
+    "tools_called": [
+      {"tool": "search_products", "arguments": {"text": "flīz pelēk 60x60"}},
+      {"tool": "compare_offers", "arguments": {"product_id": "P001", "quantity": 500}}
+    ]
+  },
+  {
+    "id": "Q26",
+    "answer": "No 15 precēm, kurām ir tikai viens piegādātājs, jaunajos cenrāžos sadārdzinājušās četras:\n\n- P046 Skrūvgriezis, krustveida PH2, 100 mm – Demo Factory Yiwu General Hardware (S2): +14,2 %, no 720,00 uz 822,24 CNY\n- P058 Lamināts, ozola dekors, 8 mm, 32. klase – Demo Factory Linyi Boards & Flooring (S4): +9,15 %, no 8,74 uz 9,54 USD\n- P037 Dībelis ar skrūvi, 8x60 mm – Demo Factory Yiwu General Hardware (S2): +8,5 %, no 320,00 uz 347,20 CNY\n- P059 Lamināts, ozola dekors, 10 mm, 32. klase – Demo Factory Linyi Boards & Flooring (S4): +8,2 %, no 9,88 uz 10,69 USD\n\nCenas ir piegādātāju cenas par viņu pārdošanas vienību viņu valūtā, tāpēc dažādas preces savā starpā pēc summas nav salīdzināmas. Jaunie cenrāži ir spēkā no 2026-09-01.\n\nPārējām vienīgā piegādātāja precēm sadārdzinājuma nav. Divas no tām ir kļuvušas lētākas: P055 OSB plāksne, 12x1250x2500 mm (−6,81 %) un P013 Krāsa mitrām telpām, balta, pusmatēta, 5 l (−7,84 %).",
+    "tools_called": [
+      {"tool": "single_source_products", "arguments": {}},
+      {"tool": "price_changes", "arguments": {}}
+    ]
+  },
+  {
+    "id": "Q27",
+    "answer": "No, 300 kg cannot be ordered. Wire nail, 3x70 mm (P034) has only one supplier, Demo Factory Yiwu General Hardware (S2, item YW10470), and its minimum order is 1,000 kg.\n\nIf you take the minimum of 1,000 kg, the landed cost is 0.92 EUR per kg, 917.28 EUR in total, without VAT. The lead time is 50 days, so with stock nearly gone it is worth ordering soon. There is no second supplier to fall back on.\n\nThe landed cost rests on fixed demo values for exchange rate, freight and duty, not on real current rates.",
+    "tools_called": [
+      {"tool": "search_products", "arguments": {"text": "nail 3x70"}},
+      {"tool": "compare_offers", "arguments": {"product_id": "P034", "quantity": 300}},
+      {"tool": "compare_offers", "arguments": {"product_id": "P034", "quantity": 1000}}
+    ]
+  },
+  {
+    "id": "Q28",
+    "answer": "32 supplier items went up on the new price lists (valid from 2026-09-01, compared with the lists from 2026-03-01), and 12 went down. The three biggest increases:\n\n1. Liquid waterproofing membrane, 5 kg (P029) from Demo Factory Foshan Tile & Stone (S1): +15%, from 8.20 to 9.43 USD\n2. Floor tile, porcelain, grey, 60x60 cm (P001) from Demo Factory Foshan Tile & Stone (S1): +14.83%, from 6.00 to 6.89 USD\n3. Carpenter's hammer, 500 g (P047) from Demo Factory Yiwu General Hardware (S2): +14.8%, from 336.00 to 385.73 CNY\n\nThese are the suppliers' own prices per unit as each supplier sells the item, in the supplier's currency. They are not landed costs in euros, so the percentages are comparable but the amounts are not.",
+    "tools_called": [
+      {"tool": "price_changes", "arguments": {}}
+    ]
+  },
+  {
+    "id": "Q29",
+    "answer": "Ja Demo Factory Linyi Boards & Flooring (S4) pārtrauktu piegādes, mēs vairs nevarētu iepirkt 7 preces, jo tām nav cita piegādātāja:\n\n- P051 Statņu profils CW 75, 3 m\n- P052 Vadotņu profils UW 75, 3 m\n- P055 OSB plāksne, 12x1250x2500 mm\n- P056 OSB plāksne, 18x1250x2500 mm\n- P058 Lamināts, ozola dekors, 8 mm, 32. klase\n- P059 Lamināts, ozola dekors, 10 mm, 32. klase\n- P062 Grīdlīste, MDF, balta, 60 mm, 2,4 m\n\nTā ir lielākā atkarība no viena piegādātāja: 7 no pavisam 15 precēm, kurām ir tikai viens avots. Pārējām precēm, ko piegādā Linyi, pašreizējos cenrāžos ir vēl vismaz viens piegādātājs.",
+    "tools_called": [
+      {"tool": "single_source_products", "arguments": {}}
+    ]
+  },
+  {
+    "id": "Q30",
+    "answer": "Lētākais ir Demo Factory Yiwu General Hardware (S2, artikuls YW10810). 150 gab. Līmeņrādis, 60 cm (P043) pašizmaksa ar piegādi ir 2,54 EUR/gab., kopā 380,84 EUR bez PVN. Piegāde jāgaida 50 dienas. Minimālais pasūtījums ir 90 gab.\n\nJa vajag ātrāk: Demo Factory Linyi Boards & Flooring (S4) piegādā 35 dienās, bet maksā 4,47 EUR/gab., kopā 670,48 EUR.\n\nKatalogā ir tikai viens līmeņrādis – 60 cm, tāpēc rēķināju to. Pašizmaksa aprēķināta ar fiksētām demo vērtībām valūtas kursam, transportam un muitai, nevis ar reāliem šodienas kursiem.",
+    "tools_called": [
+      {"tool": "search_products", "arguments": {"text": "līmeņrād"}},
+      {"tool": "compare_offers", "arguments": {"product_id": "P043", "quantity": 150}}
+    ]
+  }
+]
