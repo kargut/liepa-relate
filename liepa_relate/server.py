@@ -543,7 +543,8 @@ def fields_of(model: type[BaseModel], row: dict) -> dict:
 
 
 def number(value: float) -> str:
-    """A quantity as a sentence of the server shows it: 144.0 is 144."""
+    """A quantity or a size as a sentence of the server shows it: 144.0 is
+    144. Ten digits, so that 1000001 is not shown as 1e+06."""
     return f"{value:.10g}"
 
 
@@ -801,7 +802,7 @@ def register_customer_tools(server: MCPServer, store: Store) -> None:
                     "size_unit that list_jobs gives for this job.")
             elif not (math.isfinite(size) and 0 < size <= MAX_SIZE):
                 raise ToolError(
-                    f"The size {size:g} cannot be used. Job {job_id} needs a size greater "
+                    f"The size {number(size)} cannot be used. Job {job_id} needs a size greater "
                     f"than 0 and at most {MAX_SIZE}, in the size_unit that list_jobs "
                     "gives for this job.")
             # A job without a size has no quantity that depends on it, and the
@@ -865,7 +866,7 @@ def register_owner_tools(server: MCPServer, store: Store) -> None:
         product_id = product_id_of(product_id)
         if not (math.isfinite(quantity) and 0 < quantity <= MAX_QUANTITY):
             raise ToolError(
-                f"The quantity {quantity:g} cannot be used. compare_offers needs a "
+                f"The quantity {number(quantity)} cannot be used. compare_offers needs a "
                 f"quantity greater than 0 and at most {MAX_QUANTITY}, in the product's "
                 "own unit, which get_product returns as unit.")
         with store.reading(OWNER_INTERNAL_FAILURE) as run:

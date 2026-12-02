@@ -3,8 +3,8 @@
 liepa-relate lets an AI assistant answer questions about the price lists of a
 home repair shop in Latvia that buys from four factories in China. The price
 lists are stored as a graph in [Relate](https://relate.devpost.com/), Neo4j's
-embedded database, and a small set of tools over the Model Context Protocol
-(MCP) will give an assistant access to it. All data in this repository is
+embedded database, and an MCP server gives an assistant access to it through
+nine tools. MCP is the Model Context Protocol. All data in this repository is
 invented for the demo: the shop, the suppliers, the products and the prices
 are not real.
 
@@ -12,8 +12,69 @@ The project is an entry for the Relate by Neo4j Hackathon.
 
 ## Status
 
-The sample data, the Relate store and the queries are built and verified. The
-MCP server is the next step and is not built yet.
+The sample data, the Relate store, the queries and the MCP server are built
+and tested. The server has nine tools in two roles: six for an assistant that
+talks to customers, and three more for the shop owner. The next steps are a
+fixed list of test questions and a demo recording.
+
+## Try it
+
+Three commands take you from nothing to a server that answers. They need
+Python 3.11 or newer and Git.
+
+```
+git clone https://github.com/kargut/liepa-relate.git
+```
+
+```
+pip install -r requirements.txt
+```
+
+```
+python -m liepa_relate.server
+```
+
+Run the second and the third inside the new `liepa-relate` folder. The third
+starts the server with the public role. It prints nothing and waits for an
+MCP client on its standard input, so stop it with Ctrl+C. An assistant does
+not use a server you started by hand: it starts the server itself, from the
+same command. [docs/connect.md](docs/connect.md) gives the configuration for
+that, five questions to ask, and what to do when it does not work.
+
+## The tools
+
+<!-- tools-table: written by scripts/write_tools_doc.py, do not edit -->
+| Tool | Role | What it does |
+|---|---|---|
+| [`search_products`](docs/tools.md#search_products) | public and owner | Find products in the shop's catalogue by words from their name. |
+| [`get_product`](docs/tools.md#get_product) | public and owner | Look up one product by its id: names, unit, pack size, retail price, stock status and category. |
+| [`alternatives`](docs/tools.md#alternatives) | public and owner | List the products that can replace a product. |
+| [`goes_with`](docs/tools.md#goes_with) | public and owner | List the products a customer normally also needs when buying a product, such as the adhesive and the grout for a tile. |
+| [`list_jobs`](docs/tools.md#list_jobs) | public and owner | List the repair jobs the shop has a materials list for, such as tiling a bathroom floor. |
+| [`materials_for_job`](docs/tools.md#materials_for_job) | public and owner | Work out what a repair job needs at a given size, and what that costs at retail prices. |
+| [`compare_offers`](docs/tools.md#compare_offers) | owner only | Compare the suppliers' current offers for one product at one order quantity: where to buy it, and what it costs. |
+| [`single_source_products`](docs/tools.md#single_source_products) | owner only | List the products the shop can buy from one supplier only, grouped by supplier. |
+| [`price_changes`](docs/tools.md#price_changes) | owner only | List the purchase prices that changed between each supplier's previous price list and its current one. |
+<!-- tools-table: end -->
+
+[docs/tools.md](docs/tools.md) has the full description, the parameters and
+one real call of each tool. The table above and that file are written by
+`python scripts/write_tools_doc.py` from the running server.
+
+### Why not expose the store directly?
+
+Relate can serve any store over MCP itself, as a general query tool. This
+project did not try that. It builds its own server instead, for two reasons:
+
+- **The tools are shaped around the questions a shop asks.** "What do I need
+  to tile 6 m², and what does it cost?" is one call of `materials_for_job`.
+  With a general query tool the model would have to learn the graph and
+  write the query itself, each time.
+- **A general query tool would show purchase prices to a customer
+  assistant.** Whoever can run any query can follow `IS_FOR` from a product
+  to what the shop pays for it. The public role of this server has no tool
+  that reads the supplier side. [docs/security.md](docs/security.md)
+  describes that boundary and where it ends.
 
 ## How this project uses Relate
 
@@ -61,7 +122,8 @@ graph TD
 ```
 
 **These relationships carry the answers.** Each question is one Cypher query
-in `queries/`:
+in `queries/`. The tools of the server hold no Cypher: each one runs these
+queries by name.
 
 | Question | Query | What it follows |
 |---|---|---|
@@ -72,6 +134,9 @@ in `queries/`:
 | What can replace this product? | `alternatives` | `ALTERNATIVE_TO`, in both directions |
 | What is used with this product? | `goes_with` | `USED_WITH`, forwards |
 | Which products match this text? | `search_products` | No relationship: the full-text index `product_name` and the folded names in `search_text` |
+| What is this product, and in which category? | `get_product` | `IN`, then `PART_OF` up to the top-level category |
+| Which jobs are there? | `list_jobs` | No relationship: the `Job` nodes |
+| What does a landed cost rest on? | `landed_cost_assumptions` | No relationship: the `Supplier` and `Assumption` nodes |
 
 Relate also supplies the uniqueness constraints on every key, the full-text
 index that ignores Latvian diacritics, and the single transaction in which
@@ -81,8 +146,10 @@ where Relate differs from Neo4j.
 
 ## Install
 
-The project needs Python 3.11 or newer and one package, `relate-db`. It was
-built with Python 3.14 on Windows. It uses no virtual environment.
+The project needs Python 3.11 or newer and two packages: `relate-db` and
+`mcp`, the MCP SDK for Python. Both are pinned in `requirements.txt`. The
+project was built with Python 3.14 on Windows. It uses no virtual
+environment.
 
 ```
 pip install -r requirements.txt
@@ -106,8 +173,23 @@ store differ from build to build, also when the data is the same.
 
 ## Verify
 
-Two scripts print one line per check with PASS or FAIL. Each exits with
-status 1 if a check failed.
+One command runs every check:
+
+```
+python scripts/check_all.py
+```
+
+```
+PASS  Data validation: all 30 checks passed
+PASS  Store verification: all 59 checks passed
+PASS  Boundary check: all 10 checks passed
+PASS  Unit tests: all 71 tests passed
+
+Result: all 4 stages passed
+```
+
+It runs four stages in order and exits with status 1 if any of them failed.
+Each stage can also be run on its own, and then prints one line per check.
 
 ```
 python scripts/validate_sample_data.py
@@ -128,6 +210,24 @@ checks the store against those files:
   Python from the CSV files and must be equal;
 - that a store built now from `data/` holds the same graph as the committed
   one.
+
+```
+python scripts/verify_boundary.py
+```
+
+checks the promise of the public role: it calls every customer tool for every
+product and every job, and looks in everything that came back for the
+supplier names, item codes and price lists of the store.
+
+```
+python -m unittest discover tests
+```
+
+runs the unit tests. They call each of the nine tools through an MCP client
+in memory and compare the results with values calculated from the CSV files.
+They also start the server over stdio as a client does, and check that
+`docs/tools.md` is up to date. The tests use `unittest` from the standard
+library.
 
 ## Run a query
 
@@ -165,12 +265,18 @@ given here.
 ## Documentation
 
 - [docs/project.md](docs/project.md): what the project is for, and the plan.
+- [docs/connect.md](docs/connect.md): how to connect the server to an MCP
+  client.
+- [docs/tools.md](docs/tools.md): the nine tools, each with a real call.
+- [docs/security.md](docs/security.md): what the public role keeps from a
+  customer assistant, and where that protection ends.
 - [docs/graph-schema.md](docs/graph-schema.md): every label, relationship
   type and property, and the file each one comes from.
 - [docs/example-answers.md](docs/example-answers.md): one worked example for
   each query, from the real store.
 - [docs/relate-notes.md](docs/relate-notes.md): what Relate supports, as
   tested.
+- [docs/mcp-notes.md](docs/mcp-notes.md): what the MCP SDK does, as tested.
 - [data/README.md](data/README.md): the sample data.
 - [docs/prompts/](docs/prompts/): the prompts the project was built with, in
   order.

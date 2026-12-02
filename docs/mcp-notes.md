@@ -25,7 +25,9 @@ The packages `mcp` brings with it, at the versions on this machine: `mcp-types`
 `uvicorn` 0.54.0, `sse-starlette` 3.7.0, `python-multipart` 0.0.33,
 `jsonschema` 4.26.0, `PyJWT` 2.15.1, `opentelemetry-api` 1.45.2,
 `typing_extensions` 4.16.0, `typing-inspection` 0.4.4 and `pywin32` 312. The
-project imports `mcp`, `pydantic` and `anyio` from this list and nothing else.
+project imports `mcp`, `pydantic` and `anyio` from this list. The unit tests
+also import `jsonschema`, to check a result against the output schema of its
+tool, as the client of the SDK does. Nothing else is imported.
 
 ## Points
 
@@ -233,9 +235,9 @@ What follows from it:
   check it and close it again, so that a missing or empty store stops the
   server before the first request.
 - The server holds the file open only during a call. The loader is blocked
-  only while a call is running (expected from the lock rules in
-  `docs/relate-notes.md`; not tested, because every script here opens the
-  store read-only).
+  only while a call is running. Tested in Step 3.4 on a copy of the store: a
+  writer opened the file while the server was idle, and a tool call made
+  while the writer had it open got the message for an internal fault.
 - The query is slower on a fresh connection (0.9 ms) than on a kept one
   (0.2 ms with the hand-over). The reason is probably that a new connection
   has nothing prepared. It does not change the choice.
@@ -267,9 +269,10 @@ if __name__ == "__main__":
     server.run()          # no argument means stdio
 ```
 
-The project server will start the same way, as `python` followed by the path
-of its file. That file does not exist yet, so its command is written down in
-the step that creates it.
+The project server is a module of a package, so it starts as
+`python -m liepa_relate.server`, with the repository in `PYTHONPATH` when it
+is not started in the repository root. `docs/connect.md` has the command and
+the configuration of a client.
 
 For the real server:
 
