@@ -43,5 +43,17 @@ after it applies as written.
 | 3 | `step-3-3-owner-tools.md` | The three owner tools, the security document and the leak test |
 | 4 | `step-3-4-tests-and-docs.md` | Unit tests, the tool reference, the connection guide and the README |
 
-Later steps (test questions, demo) get their own prompts when Step 3 is
-finished and checked.
+## Step 4: test questions
+
+| Order | Prompt | Produces |
+|---|---|---|
+| 1 | `step-4-1-question-set.md` | 30 questions, their known answers, and a call log in the server |
+| 2 | `step-4-2-blind-run.md` | The answers of an assistant that sees only the questions and the tools |
+| 3 | `step-4-3-score-and-improve.md` | Scores, a review of every failure, improved descriptions and a results document |
+
+Step 4.2 is not run like the others. It goes to a new session that has the
+server connected and has seen nothing else of the project, once per role. The
+prompt starts with instructions for the person. After Step 4.3 changes the
+tool descriptions, run Step 4.2 again under new run names and score again.
+
+The demo recording gets its own prompt when Step 4 is finished and checked.
