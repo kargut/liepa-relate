@@ -1,2 +1,4 @@
 # CSV data files keep LF line endings on every platform (see docs/prompts/00-conventions.md).
 *.csv text eol=lf
+# A Relate store is one binary file. Git must not change or diff its bytes.
+*.rl binary

@@ -11,8 +11,10 @@ check lists the offending rows or ids, at most ten of them. The exit status is
 The script only reads data/. The repeatability check runs
 scripts/generate_price_lists.py into a temporary folder outside the repository.
 
-parse_s1 to parse_s4 read the raw price lists, one function per supplier
-format. The loader in Step 2 reuses them through parse_raw_price_list.
+The raw price list parsers and the landed cost calculation are in the
+liepa_relate package, where the loader uses the same code. The loader also
+runs the checks of this script before it builds a store: it passes its own
+data folder to Data and calls failed_checks.
 
 Standard library only.
 """
@@ -33,8 +35,18 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
-RAW = DATA / "pricelists" / "raw"
+RAW_FOLDER = Path("pricelists") / "raw"   # below the data folder
 GENERATOR = ROOT / "scripts" / "generate_price_lists.py"
+
+# The script is run as a file, so Python looks for modules in scripts/ and
+# does not find the liepa_relate package beside it.
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from liepa_relate.costs import (  # noqa: E402
+    CostError, assumption_values, landed_cost_eur, landed_cost_factor)
+from liepa_relate.pricelists import (  # noqa: E402
+    RawFormatError, RawPriceList, parse_raw_price_list)
 
 MAX_SHOWN = 10  # offending rows printed for one failed check
 
@@ -48,146 +60,6 @@ MIN_ONE_SUPPLIER = 10
 MIN_NO_SUPPLIER = 3
 MAX_LANDED_SHARE = Decimal("0.70")
 MIN_CHEAPEST_HAS_TOP_MOQ = 5
-
-
-# --------------------------------------------------------------------------
-# Raw price lists: one parser per supplier format (reused by the loader)
-# --------------------------------------------------------------------------
-
-class RawFormatError(ValueError):
-    """A raw price list does not follow its supplier's format."""
-
-
-@dataclass(frozen=True)
-class RawOffer:
-    """One line of a raw price list, as the supplier wrote it."""
-    line: int                # line in the raw file
-    item_code: str
-    description: str
-    unit: str                # the supplier's selling unit, in the supplier's words
-    price: Decimal           # per selling unit, in the currency of the list
-    moq: int                 # minimum order quantity, in selling units
-    lead_time_days: int | None = None            # None: use the supplier's default
-    units_per_supplier_unit: Decimal | None = None  # only S2 states it (Packing)
-
-
-@dataclass(frozen=True)
-class RawPriceList:
-    """One raw file. Only S3 writes its name and date above the header."""
-    currency: str
-    offers: list[RawOffer]
-    supplier_name: str | None = None
-    valid_from: str | None = None
-
-
-S1_HEADER = ["Item No", "Description", "Unit", "Unit Price (USD)", "MOQ", "Lead Time (days)"]
-S2_HEADER = ["Code", "Product", "Packing", "Price/CTN (RMB)", "Min. Order (CTN)", "Delivery"]
-S3_HEADER = ["SKU", "Item", "Size", "FOB Price USD", "MOQ (pcs)", "Remarks"]
-S4_HEADER = ["Ref", "Goods Description", "UOM", "CIF Riga USD", "Min Qty", "ETD days"]
-
-
-def _raw_records(path: Path, delimiter: str, header: list[str], title_lines: int = 0):
-    """Return the title lines and the [(line number, fields)] below the header."""
-    with path.open(encoding="utf-8", newline="") as f:
-        reader = csv.reader(f, delimiter=delimiter)
-        records = [(reader.line_num, fields) for fields in reader]
-    if len(records) <= title_lines or records[title_lines][1] != header:
-        raise RawFormatError(
-            f"{path.name} line {title_lines + 1}: expected the header {delimiter.join(header)}")
-    body = records[title_lines + 1:]
-    for line, fields in body:
-        if len(fields) != len(header):
-            raise RawFormatError(
-                f"{path.name} line {line}: expected {len(header)} fields, found {len(fields)}")
-    return [fields for _, fields in records[:title_lines]], body
-
-
-def _field(pattern: str, text: str, path: Path, line: int, what: str) -> re.Match:
-    found = re.fullmatch(pattern, text)
-    if not found:
-        raise RawFormatError(f"{path.name} line {line}: {what} is written as {text!r}")
-    return found
-
-
-def _price(text: str, path: Path, line: int, prefix: str = "") -> Decimal:
-    return Decimal(_field(prefix + r"(\d+\.\d{2})", text, path, line, "price").group(1))
-
-
-def _whole(text: str, path: Path, line: int, what: str, pattern: str = r"(\d+)") -> int:
-    return int(_field(pattern, text, path, line, what).group(1))
-
-
-def parse_s1(path: Path) -> RawPriceList:
-    """S1: comma separated. Price in USD per selling unit, lead time on every line."""
-    _, body = _raw_records(path, ",", S1_HEADER)
-    offers = [
-        RawOffer(line=line, item_code=code, description=description, unit=unit,
-                 price=_price(price, path, line),
-                 moq=_whole(moq, path, line, "MOQ"),
-                 lead_time_days=_whole(lead, path, line, "lead time"))
-        for line, (code, description, unit, price, moq, lead) in body]
-    return RawPriceList(currency="USD", offers=offers)
-
-
-def parse_s2(path: Path) -> RawPriceList:
-    """S2: semicolon separated. Price in CNY per carton, Packing like '20 packs/ctn',
-    Delivery like '45 days'."""
-    _, body = _raw_records(path, ";", S2_HEADER)
-    offers = []
-    for line, (code, description, packing, price, moq, delivery) in body:
-        packed = _field(r"(\d+(?:\.\d+)?) \S+/ctn", packing, path, line, "packing")
-        offers.append(RawOffer(
-            line=line, item_code=code, description=description, unit="ctn",
-            price=_price(price, path, line),
-            moq=_whole(moq, path, line, "minimum order"),
-            lead_time_days=_whole(delivery, path, line, "delivery", r"(\d+) days"),
-            units_per_supplier_unit=Decimal(packed.group(1))))
-    return RawPriceList(currency="CNY", offers=offers)
-
-
-def parse_s3(path: Path) -> RawPriceList:
-    """S3: comma separated, below two title lines (supplier name, valid-from date).
-    Price in USD per piece. Remarks gives the lead time only when it is not the
-    supplier's default; then lead_time_days is None."""
-    titles, body = _raw_records(path, ",", S3_HEADER, title_lines=2)
-    if len(titles[0]) != 1 or len(titles[1]) != 1:
-        raise RawFormatError(f"{path.name} lines 1 and 2: expected two title lines")
-    valid_from = _field(r"Price list valid from (\d{4}-\d{2}-\d{2})",
-                        titles[1][0], path, 2, "title").group(1)
-    offers = []
-    for line, (code, item, size, price, moq, remarks) in body:
-        lead = None
-        if remarks:
-            lead = _whole(remarks, path, line, "remark", r"Lead time (\d+) days")
-        offers.append(RawOffer(
-            line=line, item_code=code, description=f"{item}, {size}", unit="pc",
-            price=_price(price, path, line),
-            moq=_whole(moq, path, line, "MOQ"),
-            lead_time_days=lead))
-    return RawPriceList(currency="USD", offers=offers,
-                        supplier_name=titles[0][0], valid_from=valid_from)
-
-
-def parse_s4(path: Path) -> RawPriceList:
-    """S4: comma separated. Price in USD with a dollar sign, such as $12.50."""
-    _, body = _raw_records(path, ",", S4_HEADER)
-    offers = [
-        RawOffer(line=line, item_code=code, description=description, unit=uom,
-                 price=_price(price, path, line, prefix=r"\$"),
-                 moq=_whole(moq, path, line, "minimum quantity"),
-                 lead_time_days=_whole(etd, path, line, "ETD days"))
-        for line, (code, description, uom, price, moq, etd) in body]
-    return RawPriceList(currency="USD", offers=offers)
-
-
-RAW_PARSERS = {"S1": parse_s1, "S2": parse_s2, "S3": parse_s3, "S4": parse_s4}
-
-
-def parse_raw_price_list(supplier_id: str, path: Path) -> RawPriceList:
-    """Parse one raw price list in the format of the supplier that sent it."""
-    if supplier_id not in RAW_PARSERS:
-        raise RawFormatError(f"{path.name}: no parser for supplier {supplier_id!r}")
-    return RAW_PARSERS[supplier_id](path)
 
 
 # --------------------------------------------------------------------------
@@ -295,9 +167,9 @@ class Table:
     rows: list[Row] = field(default_factory=list)
 
 
-def load_table(name: str) -> Table:
+def load_table(root: Path, name: str) -> Table:
     table = Table(name)
-    path = DATA / name
+    path = root / name
     if not path.is_file():
         table.missing = True
         return table
@@ -360,15 +232,19 @@ class Offer:
 
 
 class Data:
-    def __init__(self) -> None:
-        self.tables = {name: load_table(name) for name in TABLES}
+    """Every file of one data folder, read into memory."""
+
+    def __init__(self, root: Path = DATA) -> None:
+        self.root = root
+        self.raw_dir = root / RAW_FOLDER
+        self.tables = {name: load_table(root, name) for name in TABLES}
         self.raw: dict[str, RawPriceList] = {}   # by price list id
         self.raw_errors: list[str] = []
         try:
             for row in self.pricelists:
                 try:
                     self.raw[row["id"]] = parse_raw_price_list(
-                        row["supplier_id"], RAW / row["file"])
+                        row["supplier_id"], self.raw_dir / row["file"])
                 except RawFormatError as error:
                     self.raw_errors.append(str(error))
                 except OSError as error:
@@ -411,22 +287,18 @@ class Data:
     def offers(self, pricelist: Row) -> list[Offer]:
         """The offers on one price list, with landed cost per shop unit in EUR.
 
-        Landed cost = price / shop units per supplier unit * exchange rate
-                      * (1 + freight_pct / 100) * (1 + duty_pct / 100)
-        with the rates from assumptions.csv and freight_pct from suppliers.csv.
-        VAT is not part of it.
+        The formula is in liepa_relate/costs.py. It uses the rates from
+        assumptions.csv and freight_pct from suppliers.csv, and no VAT.
         """
         self.need_raw()
-        rates = {row["key"]: Decimal(row["value"]) for row in self.assumptions}
         supplier = {row["id"]: row for row in self.suppliers}[pricelist["supplier_id"]]
         mapping = {(row["supplier_id"], row["item_code"]): row for row in self.mapping}
         raw = self.raw[pricelist["id"]]
-        rate_key = f"{raw.currency.lower()}_to_eur"
-        if rate_key not in rates or "duty_pct" not in rates:
-            raise CannotRun(f"assumptions.csv has no {rate_key} or no duty_pct")
-        factor = (rates[rate_key]
-                  * (1 + Decimal(supplier["freight_pct"]) / 100)
-                  * (1 + rates["duty_pct"] / 100))
+        try:
+            factor = landed_cost_factor(
+                assumption_values(self.assumptions), raw.currency, supplier["freight_pct"])
+        except CostError as error:
+            raise CannotRun(str(error)) from None
         offers = []
         for line in raw.offers:
             mapped = mapping.get((supplier["id"], line.item_code))
@@ -439,7 +311,7 @@ class Data:
                 supplier_id=supplier["id"], item_code=line.item_code,
                 product_id=mapped["product_id"], price=line.price,
                 moq_shop_units=line.moq * units,
-                landed_eur=line.price / units * factor))
+                landed_eur=landed_cost_eur(line.price, units, factor)))
         return offers
 
     def current_offers(self) -> list[Offer]:
@@ -462,8 +334,8 @@ class Data:
 def check_files(d: Data):
     problems = [f"{name}: file is missing" for name, table in d.tables.items() if table.missing]
     for folder in CHECKED_FOLDERS:
-        for path in sorted((DATA / folder).rglob("*.csv")):
-            name = path.relative_to(DATA).as_posix()
+        for path in sorted((d.root / folder).rglob("*.csv")):
+            name = path.relative_to(d.root).as_posix()
             if name not in TABLES:
                 problems.append(f"{name}: not a file the conventions describe")
     return problems
@@ -637,7 +509,8 @@ def check_leaf_categories(d: Data):
 
 def check_raw_files_listed(d: Data):
     listed = {row["file"] for row in d.pricelists}
-    present = {path.name for path in RAW.iterdir() if path.is_file()} if RAW.is_dir() else set()
+    present = ({path.name for path in d.raw_dir.iterdir() if path.is_file()}
+               if d.raw_dir.is_dir() else set())
     return ([f"pricelists/raw/{name}: listed in pricelists.csv but missing"
              for name in sorted(listed - present)]
             + [f"pricelists/raw/{name}: not listed in pricelists.csv"
@@ -905,7 +778,7 @@ def check_repeatable(d: Data):
         if not generated:
             return [f"{GENERATOR.name} wrote no files"]
         for name in generated:
-            committed = DATA / name
+            committed = d.root / name
             if not committed.is_file():
                 problems.append(f"{name.as_posix()}: written by the generator, missing in data/")
             elif committed.read_bytes() != (out / name).read_bytes():
@@ -917,9 +790,9 @@ def check_repeatable(d: Data):
                                 f"at line {line}")
         # Folders the generator owns: nothing else may be in them.
         for folder_name in sorted({name.parent for name in generated if name.parent != Path(".")}):
-            for path in sorted((DATA / folder_name).iterdir()):
-                if path.is_file() and path.relative_to(DATA) not in generated:
-                    problems.append(f"{path.relative_to(DATA).as_posix()}: not written by "
+            for path in sorted((d.root / folder_name).iterdir()):
+                if path.is_file() and path.relative_to(d.root) not in generated:
+                    problems.append(f"{path.relative_to(d.root).as_posix()}: not written by "
                                     "the generator")
     return problems, f"{len(generated)} files"
 
@@ -977,7 +850,8 @@ CHECKS = [
 ]
 
 
-def run_check(title: str, function, d: Data) -> bool:
+def problems_of(function, d: Data) -> tuple[list[str], str]:
+    """Run one check: what it found wrong, and a detail to show when it passed."""
     detail = ""
     try:
         result = function(d)
@@ -989,6 +863,23 @@ def run_check(title: str, function, d: Data) -> bool:
         # A broken file is reported by the format checks; this check then has
         # nothing sound to work on.
         problems = [f"could not run: {type(error).__name__}: {error}"]
+    return problems, detail
+
+
+def failed_checks(d: Data) -> list[tuple[str, list[str]]]:
+    """Run every check without printing: the title and the problems of each one
+    that failed. Empty when the data is valid. The loader calls this."""
+    failed = []
+    for _, checks in CHECKS:
+        for title, function in checks:
+            problems, _ = problems_of(function, d)
+            if problems:
+                failed.append((title, problems))
+    return failed
+
+
+def run_check(title: str, function, d: Data) -> bool:
+    problems, detail = problems_of(function, d)
     passed = not problems
     print(f"  {'PASS' if passed else 'FAIL'}  {title}"
           + (f" ({detail})" if passed and detail else ""))

@@ -93,6 +93,34 @@ the files, the references between them, the catalogue rules, the supplier
 rules, and that the generator reproduces the committed files. It only reads
 this folder and never writes into it.
 
+## Building the store
+
+```
+python -m liepa_relate.loader
+```
+
+The loader needs the `relate-db` package from `requirements.txt`. It reads
+this folder and writes the Relate store `store/liepa-relate.rl`, following
+`docs/graph-schema.md`. It prints the number of nodes per label and of
+relationships per type, and the path and size of the store.
+
+- The loader first runs the checks of the validation script. If one fails, it
+  prints the failed checks and builds nothing.
+- The store is always rebuilt from scratch, in a new file beside the old one.
+  The old store is replaced only when the whole load worked.
+- The store is committed, so the graph can be queried without running the
+  loader. After changing a file in this folder, run the loader and commit the
+  new store with the data. The bytes of the store differ from run to run,
+  also when the data is the same, so git shows it as changed after every run.
+- Restart anything that had the store open during a load, such as the MCP
+  server, so that it reads the new store.
+
+`--data` reads another folder and `--store` writes another file:
+
+```
+python -m liepa_relate.loader --data data --store store/liepa-relate.rl
+```
+
 ## Demo assumptions
 
 These values are fixed for the demo. They are not real or current rates.

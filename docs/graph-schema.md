@@ -74,7 +74,7 @@ One node per row of `pricelists/pricelists.csv`. Key: `id`.
 
 One node per item line of every raw price list under `pricelists/raw/`. Key:
 `id`. The raw files are read with `parse_raw_price_list` from
-`scripts/validate_sample_data.py`, which has one parser per supplier format.
+`liepa_relate/pricelists.py`, which has one parser per supplier format.
 
 | Property | Type | Source |
 |---|---|---|
@@ -329,8 +329,8 @@ The units are not always whole. S4 sells the tile `LY-T-6001` by the carton of
 ### Landed cost
 
 `landed_cost_eur` is the cost of one product unit in euros, without VAT. The
-formula is the one in `Data.offers` in `scripts/validate_sample_data.py`.
-There is no second formula.
+formula is the one in `liepa_relate/costs.py`, which the validation script
+and the loader both call. There is no second formula.
 
 ```
 factor          = rate * (1 + freight_pct / 100) * (1 + duty_pct / 100)

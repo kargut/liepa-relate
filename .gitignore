@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# liepa-relate: the file the loader builds a store in, before it replaces
+# store/liepa-relate.rl. The loader removes it; only a killed run leaves one.
+*.building.rl
