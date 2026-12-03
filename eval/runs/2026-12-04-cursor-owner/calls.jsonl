@@ -14,3 +14,92 @@
 {"time": "2026-12-02T23:13:40.099+00:00", "role": "owner", "tool": "single_source_products", "arguments": {}, "ok": true, "items": 15, "duration_ms": 8.2}
 {"time": "2026-12-02T23:13:41.838+00:00", "role": "owner", "tool": "search_products", "arguments": {"text": "līmeņrād", "limit": 10}, "ok": true, "items": 1, "duration_ms": 9.6}
 {"time": "2026-12-02T23:13:43.644+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P043", "quantity": 150}, "ok": true, "items": 2, "duration_ms": 9.1}
+{"time": "2026-12-03T09:17:51.531+00:00", "role": "owner", "tool": "list_jobs", "arguments": {}, "ok": true, "items": 6, "duration_ms": 37.0}
+{"time": "2026-12-03T09:17:51.932+00:00", "role": "owner", "tool": "single_source_products", "arguments": {}, "ok": true, "items": 15, "duration_ms": 8.8}
+{"time": "2026-12-03T09:17:52.239+00:00", "role": "owner", "tool": "price_changes", "arguments": {}, "ok": true, "items": 44, "duration_ms": 10.0}
+{"time": "2026-12-03T09:17:52.618+00:00", "role": "owner", "tool": "get_product", "arguments": {"product_id": "P001"}, "ok": true, "items": 1, "duration_ms": 9.3}
+{"time": "2026-12-03T09:17:53.117+00:00", "role": "owner", "tool": "get_product", "arguments": {"product_id": "P010"}, "ok": true, "items": 1, "duration_ms": 8.3}
+{"time": "2026-12-03T09:17:53.548+00:00", "role": "owner", "tool": "get_product", "arguments": {"product_id": "P020"}, "ok": true, "items": 1, "duration_ms": 8.5}
+{"time": "2026-12-03T09:17:53.914+00:00", "role": "owner", "tool": "get_product", "arguments": {"product_id": "P030"}, "ok": true, "items": 1, "duration_ms": 8.2}
+{"time": "2026-12-03T09:17:54.229+00:00", "role": "owner", "tool": "get_product", "arguments": {"product_id": "P040"}, "ok": true, "items": 1, "duration_ms": 8.5}
+{"time": "2026-12-03T09:17:54.549+00:00", "role": "owner", "tool": "get_product", "arguments": {"product_id": "P050"}, "ok": true, "items": 1, "duration_ms": 8.7}
+{"time": "2026-12-03T09:17:54.873+00:00", "role": "owner", "tool": "get_product", "arguments": {"product_id": "P060"}, "ok": true, "items": 1, "duration_ms": 8.1}
+{"time": "2026-12-03T09:17:55.201+00:00", "role": "owner", "tool": "get_product", "arguments": {"product_id": "P064"}, "ok": true, "items": 1, "duration_ms": 8.5}
+{"time": "2026-12-03T09:17:59.559+00:00", "role": "owner", "tool": "get_product", "arguments": {"product_id": "P025"}, "ok": true, "items": 1, "duration_ms": 8.7}
+{"time": "2026-12-03T09:17:59.863+00:00", "role": "owner", "tool": "get_product", "arguments": {"product_id": "P065"}, "ok": false, "items": 0, "duration_ms": 13.0}
+{"time": "2026-12-03T09:23:58.431+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P001", "quantity": 500}, "ok": true, "items": 2, "duration_ms": 9.6}
+{"time": "2026-12-03T09:23:58.791+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P002", "quantity": 500}, "ok": true, "items": 1, "duration_ms": 8.6}
+{"time": "2026-12-03T09:23:59.138+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P003", "quantity": 500}, "ok": true, "items": 1, "duration_ms": 9.0}
+{"time": "2026-12-03T09:23:59.425+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P004", "quantity": 500}, "ok": true, "items": 2, "duration_ms": 8.9}
+{"time": "2026-12-03T09:23:59.784+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P005", "quantity": 500}, "ok": true, "items": 3, "duration_ms": 9.2}
+{"time": "2026-12-03T09:24:00.087+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P006", "quantity": 500}, "ok": true, "items": 3, "duration_ms": 9.0}
+{"time": "2026-12-03T09:24:00.445+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P007", "quantity": 500}, "ok": true, "items": 2, "duration_ms": 8.9}
+{"time": "2026-12-03T09:24:00.788+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P008", "quantity": 500}, "ok": true, "items": 2, "duration_ms": 9.1}
+{"time": "2026-12-03T09:24:01.134+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P009", "quantity": 500}, "ok": true, "items": 4, "duration_ms": 8.5}
+{"time": "2026-12-03T09:24:01.563+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P010", "quantity": 500}, "ok": true, "items": 2, "duration_ms": 9.2}
+{"time": "2026-12-03T09:24:01.862+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P011", "quantity": 500}, "ok": true, "items": 2, "duration_ms": 9.0}
+{"time": "2026-12-03T09:24:02.208+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P012", "quantity": 500}, "ok": true, "items": 1, "duration_ms": 8.5}
+{"time": "2026-12-03T09:24:02.542+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P013", "quantity": 500}, "ok": true, "items": 1, "duration_ms": 9.1}
+{"time": "2026-12-03T09:24:02.885+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P014", "quantity": 500}, "ok": true, "items": 2, "duration_ms": 8.9}
+{"time": "2026-12-03T09:24:03.230+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P015", "quantity": 500}, "ok": true, "items": 3, "duration_ms": 9.5}
+{"time": "2026-12-03T09:24:03.523+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P016", "quantity": 500}, "ok": true, "items": 2, "duration_ms": 8.8}
+{"time": "2026-12-03T09:24:03.829+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P017", "quantity": 500}, "ok": true, "items": 3, "duration_ms": 8.8}
+{"time": "2026-12-03T09:24:04.114+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P018", "quantity": 500}, "ok": true, "items": 2, "duration_ms": 9.0}
+{"time": "2026-12-03T09:24:04.473+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P019", "quantity": 500}, "ok": true, "items": 3, "duration_ms": 8.6}
+{"time": "2026-12-03T09:24:04.897+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P020", "quantity": 500}, "ok": true, "items": 2, "duration_ms": 8.9}
+{"time": "2026-12-03T09:24:05.196+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P021", "quantity": 500}, "ok": true, "items": 4, "duration_ms": 8.8}
+{"time": "2026-12-03T09:24:05.499+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P022", "quantity": 500}, "ok": true, "items": 4, "duration_ms": 9.2}
+{"time": "2026-12-03T09:24:05.855+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P023", "quantity": 500}, "ok": true, "items": 3, "duration_ms": 8.7}
+{"time": "2026-12-03T09:24:06.216+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P024", "quantity": 500}, "ok": true, "items": 4, "duration_ms": 9.2}
+{"time": "2026-12-03T09:24:06.564+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P025", "quantity": 500}, "ok": true, "items": 2, "duration_ms": 8.9}
+{"time": "2026-12-03T09:24:06.879+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P026", "quantity": 500}, "ok": true, "items": 2, "duration_ms": 9.5}
+{"time": "2026-12-03T09:24:07.193+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P027", "quantity": 500}, "ok": true, "items": 2, "duration_ms": 9.4}
+{"time": "2026-12-03T09:24:07.513+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P028", "quantity": 500}, "ok": true, "items": 1, "duration_ms": 9.7}
+{"time": "2026-12-03T09:24:07.841+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P029", "quantity": 500}, "ok": true, "items": 2, "duration_ms": 8.6}
+{"time": "2026-12-03T09:24:08.127+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P030", "quantity": 500}, "ok": true, "items": 2, "duration_ms": 9.0}
+{"time": "2026-12-03T09:24:08.415+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P031", "quantity": 500}, "ok": true, "items": 2, "duration_ms": 9.0}
+{"time": "2026-12-03T09:24:08.691+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P032", "quantity": 500}, "ok": true, "items": 2, "duration_ms": 8.6}
+{"time": "2026-12-03T09:24:35.488+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P033", "quantity": 500}, "ok": true, "items": 2, "duration_ms": 9.1}
+{"time": "2026-12-03T09:24:35.786+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P034", "quantity": 500}, "ok": true, "items": 1, "duration_ms": 8.9}
+{"time": "2026-12-03T09:24:36.083+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P035", "quantity": 500}, "ok": true, "items": 2, "duration_ms": 8.9}
+{"time": "2026-12-03T09:24:36.370+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P036", "quantity": 500}, "ok": true, "items": 2, "duration_ms": 9.1}
+{"time": "2026-12-03T09:24:36.667+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P037", "quantity": 500}, "ok": true, "items": 1, "duration_ms": 9.0}
+{"time": "2026-12-03T09:24:36.944+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P038", "quantity": 500}, "ok": true, "items": 4, "duration_ms": 9.1}
+{"time": "2026-12-03T09:24:37.246+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P039", "quantity": 500}, "ok": true, "items": 3, "duration_ms": 9.2}
+{"time": "2026-12-03T09:24:37.592+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P040", "quantity": 500}, "ok": true, "items": 4, "duration_ms": 10.0}
+{"time": "2026-12-03T09:24:37.884+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P041", "quantity": 500}, "ok": true, "items": 4, "duration_ms": 9.3}
+{"time": "2026-12-03T09:24:38.234+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P042", "quantity": 500}, "ok": true, "items": 4, "duration_ms": 9.6}
+{"time": "2026-12-03T09:24:38.554+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P043", "quantity": 500}, "ok": true, "items": 2, "duration_ms": 9.2}
+{"time": "2026-12-03T09:24:38.861+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P044", "quantity": 500}, "ok": true, "items": 4, "duration_ms": 8.8}
+{"time": "2026-12-03T09:24:39.152+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P045", "quantity": 500}, "ok": true, "items": 4, "duration_ms": 9.0}
+{"time": "2026-12-03T09:24:39.514+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P046", "quantity": 500}, "ok": true, "items": 1, "duration_ms": 9.3}
+{"time": "2026-12-03T09:24:39.834+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P047", "quantity": 500}, "ok": true, "items": 2, "duration_ms": 9.9}
+{"time": "2026-12-03T09:24:40.125+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P048", "quantity": 500}, "ok": true, "items": 2, "duration_ms": 9.0}
+{"time": "2026-12-03T09:24:40.405+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P049", "quantity": 500}, "ok": true, "items": 0, "duration_ms": 8.3}
+{"time": "2026-12-03T09:24:40.691+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P050", "quantity": 500}, "ok": true, "items": 0, "duration_ms": 8.5}
+{"time": "2026-12-03T09:24:40.978+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P051", "quantity": 500}, "ok": true, "items": 1, "duration_ms": 8.9}
+{"time": "2026-12-03T09:24:41.274+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P052", "quantity": 500}, "ok": true, "items": 1, "duration_ms": 9.3}
+{"time": "2026-12-03T09:24:41.593+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P053", "quantity": 500}, "ok": true, "items": 3, "duration_ms": 9.9}
+{"time": "2026-12-03T09:24:41.889+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P054", "quantity": 500}, "ok": true, "items": 0, "duration_ms": 8.9}
+{"time": "2026-12-03T09:24:42.172+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P055", "quantity": 500}, "ok": true, "items": 1, "duration_ms": 8.9}
+{"time": "2026-12-03T09:24:42.478+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P056", "quantity": 500}, "ok": true, "items": 1, "duration_ms": 8.8}
+{"time": "2026-12-03T09:24:42.749+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P057", "quantity": 500}, "ok": true, "items": 0, "duration_ms": 9.1}
+{"time": "2026-12-03T09:24:43.026+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P058", "quantity": 500}, "ok": true, "items": 1, "duration_ms": 8.8}
+{"time": "2026-12-03T09:24:43.354+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P059", "quantity": 500}, "ok": true, "items": 1, "duration_ms": 9.2}
+{"time": "2026-12-03T09:24:43.641+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P060", "quantity": 500}, "ok": true, "items": 2, "duration_ms": 8.7}
+{"time": "2026-12-03T09:24:43.932+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P061", "quantity": 500}, "ok": true, "items": 2, "duration_ms": 8.9}
+{"time": "2026-12-03T09:24:44.473+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P062", "quantity": 500}, "ok": true, "items": 1, "duration_ms": 8.7}
+{"time": "2026-12-03T09:24:44.794+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P063", "quantity": 500}, "ok": true, "items": 2, "duration_ms": 9.7}
+{"time": "2026-12-03T09:24:45.113+00:00", "role": "owner", "tool": "compare_offers", "arguments": {"product_id": "P064", "quantity": 500}, "ok": true, "items": 3, "duration_ms": 9.5}
+{"time": "2026-12-03T09:34:00.016+00:00", "role": "owner", "tool": "get_product", "arguments": {"product_id": "P057"}, "ok": true, "items": 1, "duration_ms": 8.9}
+{"time": "2026-12-03T09:34:00.369+00:00", "role": "owner", "tool": "get_product", "arguments": {"product_id": "P012"}, "ok": true, "items": 1, "duration_ms": 8.0}
+{"time": "2026-12-03T09:34:00.691+00:00", "role": "owner", "tool": "materials_for_job", "arguments": {"job_id": "J01", "size": 6}, "ok": true, "items": 10, "duration_ms": 18.6}
+{"time": "2026-12-03T09:34:01.031+00:00", "role": "owner", "tool": "materials_for_job", "arguments": {"job_id": "J02", "size": 40}, "ok": true, "items": 8, "duration_ms": 8.7}
+{"time": "2026-12-03T09:34:01.368+00:00", "role": "owner", "tool": "materials_for_job", "arguments": {"job_id": "J03", "size": 20}, "ok": true, "items": 9, "duration_ms": 8.8}
+{"time": "2026-12-03T09:34:01.742+00:00", "role": "owner", "tool": "materials_for_job", "arguments": {"job_id": "J04", "size": 10}, "ok": true, "items": 10, "duration_ms": 8.5}
+{"time": "2026-12-03T09:34:02.080+00:00", "role": "owner", "tool": "materials_for_job", "arguments": {"job_id": "J05"}, "ok": true, "items": 4, "duration_ms": 8.9}
+{"time": "2026-12-03T09:34:02.399+00:00", "role": "owner", "tool": "materials_for_job", "arguments": {"job_id": "J06"}, "ok": true, "items": 4, "duration_ms": 8.6}
+{"time": "2026-12-03T09:34:05.302+00:00", "role": "owner", "tool": "alternatives", "arguments": {"product_id": "P057"}, "ok": true, "items": 1, "duration_ms": 18.2}
+{"time": "2026-12-03T09:34:05.625+00:00", "role": "owner", "tool": "alternatives", "arguments": {"product_id": "P012"}, "ok": true, "items": 2, "duration_ms": 8.6}
+{"time": "2026-12-03T09:34:05.964+00:00", "role": "owner", "tool": "goes_with", "arguments": {"product_id": "P057"}, "ok": true, "items": 0, "duration_ms": 17.1}
+{"time": "2026-12-03T09:34:06.425+00:00", "role": "owner", "tool": "goes_with", "arguments": {"product_id": "P012"}, "ok": true, "items": 2, "duration_ms": 8.2}
